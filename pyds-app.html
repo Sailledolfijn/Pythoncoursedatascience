@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PyDS">
+<meta name="theme-color" content="#0e0c15">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Python for Data Science — 30 day learning app">
+<title>PyDS — Python for Data Science</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230e0c15' width='100' height='100' rx='20'/><text y='68' x='50' text-anchor='middle' font-size='50' font-family='serif' fill='%23c9a227'>Py</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230e0c15' width='100' height='100' rx='20'/><text y='68' x='50' text-anchor='middle' font-size='50' font-family='serif' fill='%23c9a227'>Py</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0e0c15;overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+@keyframes spin{to{transform:rotate(360deg)}}
+textarea{-webkit-appearance:none}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+const LESSONS = [
+  {
+    day: 1, title: "Variables & Data Types",
+    content: `Think of a variable as a labeled box where you store a piece of data. In Python, you create a variable simply by writing a name, an equals sign, and a value. You don't need to tell Python what type of data it is — Python figures that out automatically. This is called "dynamic typing."\n\nThere are four basic types you'll use constantly:\n• str (string) — text, always wrapped in quotes\n• int (integer) — whole numbers like 1, 42, -7\n• float — decimal numbers like 3.14 or 5.0\n• bool (boolean) — either True or False (note the capital letters!)\n\n\`\`\`python\nname = "Ada"       # str — text in quotes\nage = 30           # int — a whole number\nheight = 5.6       # float — a decimal number\nis_student = True  # bool — True or False\n\nprint(type(name))  # <class 'str'>\nprint(type(age))   # <class 'int'>\n\`\`\`\n\nThe type() function is your friend — it tells you what kind of data a variable holds. This becomes very useful when debugging.\n\nYou can also do math with variables. Python will figure out the result type automatically — for example, dividing two integers gives you a float:\n\n\`\`\`python\nbirth_year = 2025 - age   # int - int = int (1995)\nhalf = age / 2            # int / int = float (15.0)\n\`\`\`\n\n**Key takeaway:** Variables are just labels. You can reassign them anytime, and Python handles the types for you.`,
+    cards: [
+      { q: "What are Python's 4 basic data types?", a: "str, int, float, bool" },
+      { q: "How do you check a variable's type?", a: "Use the type() function, e.g. type(x)" }
+    ],
+    exercise: {
+      prompt: "Create variables for a person's profile: name (str), age (int), height in meters (float), and is_employed (bool). Then create a variable called birth_year by calculating it from age (assume current year is 2025).",
+      hint: "Remember: you can do arithmetic with variables. birth_year = 2025 - age",
+      solution: `name = "Alice"\nage = 28\nheight = 1.72\nis_employed = True\nbirth_year = 2025 - age`,
+      difficulty: 1
+    }
+  },
+  {
+    day: 2, title: "Strings & String Methods",
+    content: `A string is just a sequence of characters — letters, numbers, spaces, symbols — wrapped in quotes. You can use single quotes ('hello') or double quotes ("hello"), both work the same way.\n\nStrings are immutable, which means once you create one, you can't change it in place. Instead, string methods return a brand new string. Think of it like photocopying a letter and editing the copy — the original stays the same.\n\nHere are the most commonly used string methods:\n\n\`\`\`python\ns = "hello world"\n\ns.upper()          # "HELLO WORLD" — all caps\ns.lower()          # "hello world" — all lowercase\ns.title()          # "Hello World" — capitalize each word\ns.strip()          # removes whitespace from both ends\ns.replace("o","0") # "hell0 w0rld" — swap characters\ns.split()          # ["hello", "world"] — break into a list\nlen(s)             # 11 — count characters\n\`\`\`\n\nYou can chain methods together, reading left to right. Each method works on the result of the previous one:\n\n\`\`\`python\n"  HELLO  ".strip().lower()  # "hello"\n\`\`\`\n\n**f-strings** (formatted string literals) are the modern way to insert variables into text. Put an f before the opening quote, then use curly braces {} around any expression:\n\n\`\`\`python\nname = "Ada"\nage = 30\nf"My name is {name} and I am {age} years old"\n# "My name is Ada and I am 30 years old"\n\nf"Next year I'll be {age + 1}"  # math works too!\n\`\`\`\n\n**Key takeaway:** Strings are immutable. Methods return new strings. f-strings are your best friend for building text with variables.`,
+    cards: [
+      { q: "How do you create a formatted string in Python 3.6+?", a: 'Use f-strings: f"Hello {name}"' },
+      { q: "Are Python strings mutable or immutable?", a: "Immutable — string methods return new strings" }
+    ],
+    exercise: {
+      prompt: "Given email = \"  John.Smith@Example.COM  \", clean it up: strip whitespace, convert to lowercase, then extract just the username (before the @). Store results in cleaned_email and username.",
+      hint: "Chain methods: .strip().lower() — then use .split('@') to get parts.",
+      solution: `email = "  John.Smith@Example.COM  "\ncleaned_email = email.strip().lower()\nusername = cleaned_email.split("@")[0]`,
+      difficulty: 1
+    }
+  },
+  {
+    day: 3, title: "Lists",
+    content: `A list is an ordered collection of items. Think of it like a numbered shelf where each slot can hold any kind of data. Lists are one of the most important data structures you'll use.\n\nYou create a list with square brackets []:\n\n\`\`\`python\nnums = [1, 2, 3, 4, 5]\nnames = ["Ada", "Bob", "Cat"]\nmixed = [1, "hello", True, 3.14]  # any types!\n\`\`\`\n\n**Indexing** lets you access individual items. Python counts from 0, not 1! You can also count backward from the end using negative numbers:\n\n\`\`\`python\nnums[0]    # 1   — first item\nnums[2]    # 3   — third item\nnums[-1]   # 5   — last item\nnums[-2]   # 4   — second to last\n\`\`\`\n\n**Slicing** lets you grab a range of items. The syntax is list[start:stop], where stop is NOT included (think of it as "up to but not including"):\n\n\`\`\`python\nnums[1:3]   # [2, 3]  — index 1 and 2\nnums[:3]    # [1, 2, 3] — from the beginning\nnums[2:]    # [3, 4, 5] — to the end\n\`\`\`\n\n**Modifying lists** — unlike strings, lists ARE mutable:\n\n\`\`\`python\nnums.append(6)        # add to end: [1,2,3,4,5,6]\nnums.insert(0, 0)     # insert at position: [0,1,2,...]\nnums.remove(3)        # remove first occurrence of 3\npopped = nums.pop()   # remove & return last item\n\`\`\`\n\n**Useful built-in functions** that work on lists:\n\n\`\`\`python\nlen(nums)    # 5 — how many items\nsum(nums)    # 15 — add them up (numbers only)\nmin(nums)    # 1 — smallest\nmax(nums)    # 5 — largest\nsorted(nums) # returns a new sorted list\n\`\`\`\n\n**Key takeaway:** Lists are ordered, mutable, and indexed from 0. Master indexing and slicing — you'll use them every day.`,
+    cards: [
+      { q: "How do you access the last element of a list?", a: "Use index -1, e.g. my_list[-1]" },
+      { q: "What does my_list[1:3] return?", a: "A slice from index 1 up to (not including) 3" }
+    ],
+    exercise: {
+      prompt: "Create a list called temps with these daily temperatures: [72, 68, 75, 80, 82, 71, 69]. Find the hottest temp, the coolest temp, and the average temp. Store them in max_temp, min_temp, and avg_temp.",
+      hint: "Use the built-in max(), min(), sum(), and len() functions. avg = sum(list) / len(list)",
+      solution: `temps = [72, 68, 75, 80, 82, 71, 69]\nmax_temp = max(temps)\nmin_temp = min(temps)\navg_temp = sum(temps) / len(temps)`,
+      difficulty: 1
+    }
+  },
+  {
+    day: 4, title: "Dictionaries",
+    content: `A dictionary (dict) stores data as key-value pairs. If a list is like a numbered shelf, a dict is like a real dictionary — you look up a word (the key) and get its definition (the value).\n\nYou create a dict with curly braces {}:\n\n\`\`\`python\nperson = {\n    "name": "Ada",\n    "age": 30,\n    "city": "NYC"\n}\n\`\`\`\n\n**Accessing values** — use the key in square brackets:\n\n\`\`\`python\nperson["name"]    # "Ada"\nperson["age"]     # 30\n\`\`\`\n\nIf you try to access a key that doesn't exist, Python raises a KeyError. To avoid this, use .get() which returns a default value instead:\n\n\`\`\`python\nperson["phone"]           # KeyError!\nperson.get("phone", "N/A") # "N/A" — safe!\n\`\`\`\n\n**Adding and modifying** entries is simple:\n\n\`\`\`python\nperson["email"] = "ada@mail.com"  # add new key\nperson["age"] = 31                # update existing key\n\`\`\`\n\n**Useful dict methods:**\n\n\`\`\`python\nperson.keys()    # dict_keys(["name","age","city"])\nperson.values()  # dict_values(["Ada", 30, "NYC"])\nperson.items()   # key-value pairs as tuples\n\n# Looping through a dict\nfor key, value in person.items():\n    print(f"{key}: {value}")\n\`\`\`\n\n**Why dicts matter for data science:** JSON data (from web APIs) is essentially nested dictionaries. Pandas DataFrames are built from dicts. Config files use dict-like structures. You'll see dicts everywhere.\n\n**Key takeaway:** Dicts map keys to values. Use .get() for safe access. Use .items() to loop through both keys and values.`,
+    cards: [
+      { q: "How do you safely access a dict key that might not exist?", a: 'Use .get(key, default), e.g. d.get("x", 0)' },
+      { q: "How do you iterate over both keys and values?", a: "for k, v in my_dict.items():" }
+    ],
+    exercise: {
+      prompt: "Create a dictionary called inventory tracking products and quantities: {'apples': 50, 'bananas': 30, 'oranges': 45}. Then: (1) add 'grapes': 60, (2) increase 'apples' by 10, (3) calculate total_items across all products.",
+      hint: "To increase: inventory['apples'] += 10. For total: sum(inventory.values())",
+      solution: `inventory = {'apples': 50, 'bananas': 30, 'oranges': 45}\ninventory['grapes'] = 60\ninventory['apples'] += 10\ntotal_items = sum(inventory.values())`,
+      difficulty: 1
+    }
+  },
+  {
+    day: 5, title: "Conditionals & Loops",
+    content: `Conditionals let your code make decisions. Loops let it repeat actions. Together, they give your programs logic and power.\n\n**If / elif / else** — Python checks each condition from top to bottom and runs the FIRST one that's true:\n\n\`\`\`python\nscore = 85\n\nif score >= 90:\n    grade = "A"\nelif score >= 80:\n    grade = "B"\nelif score >= 70:\n    grade = "C"\nelse:\n    grade = "F"\n\n# grade is "B" because 85 >= 80 is the first true condition\n\`\`\`\n\nNotice the indentation (4 spaces). Python uses indentation to define which code belongs to which block — this is different from most other languages that use braces {}.\n\n**Comparison operators** you'll use in conditions:\n• == (equal), != (not equal)\n• > (greater), < (less), >= (greater or equal), <= (less or equal)\n• and, or, not (combine conditions)\n\n**For loops** — repeat an action for each item in a sequence:\n\n\`\`\`python\nfruits = ["apple", "banana", "cherry"]\n\nfor fruit in fruits:\n    print(f"I like {fruit}")\n\n# Prints 3 lines, one for each fruit\n\`\`\`\n\nThe range() function generates a sequence of numbers, useful when you need to repeat something a specific number of times:\n\n\`\`\`python\nfor i in range(5):      # 0, 1, 2, 3, 4\n    print(i)\n\nfor i in range(2, 8):   # 2, 3, 4, 5, 6, 7\n    print(i)\n\`\`\`\n\n**While loops** — keep going as long as a condition is true. Be careful to update the condition or you'll get an infinite loop!\n\n\`\`\`python\ncount = 0\nwhile count < 5:\n    print(count)\n    count += 1   # don't forget this!\n\`\`\`\n\n**Key takeaway:** Use if/elif/else for decisions, for loops to iterate over collections, and while loops when you don't know how many iterations you need.`,
+    cards: [
+      { q: "How does Python define code blocks (instead of braces)?", a: "Using indentation (typically 4 spaces)" },
+      { q: "What keyword handles 'otherwise if' in Python?", a: "elif (short for else if)" }
+    ],
+    exercise: {
+      prompt: "Write a loop that goes through the list scores = [85, 92, 78, 95, 60, 88, 44, 73]. Build a new list called passed containing only scores >= 70, and count how many failed (< 70) in a variable called fail_count.",
+      hint: "Use a for loop with an if/else inside. Initialize passed = [] and fail_count = 0 before the loop.",
+      solution: `scores = [85, 92, 78, 95, 60, 88, 44, 73]\npassed = []\nfail_count = 0\nfor s in scores:\n    if s >= 70:\n        passed.append(s)\n    else:\n        fail_count += 1`,
+      difficulty: 2
+    }
+  },
+  {
+    day: 6, title: "Functions",
+    content: `A function is a reusable block of code that performs a specific task. Instead of writing the same logic over and over, you write it once inside a function and call it whenever you need it.\n\nYou define a function with the def keyword:\n\n\`\`\`python\ndef greet(name):\n    return f"Hello, {name}!"\n\n# Call the function\nmessage = greet("Ada")   # "Hello, Ada!"\nmessage2 = greet("Bob")  # "Hello, Bob!"\n\`\`\`\n\nLet's break down the anatomy:\n• def — tells Python you're defining a function\n• greet — the function's name (you choose this)\n• (name) — parameters (inputs the function expects)\n• return — sends a value back to whoever called the function\n\n**Parameters vs Arguments:** Parameters are the variable names in the definition. Arguments are the actual values you pass when calling.\n\n**Default parameters** let you make arguments optional:\n\n\`\`\`python\ndef greet(name, greeting="Hello"):\n    return f"{greeting}, {name}!"\n\ngreet("Ada")            # "Hello, Ada!"\ngreet("Ada", "Howdy")   # "Howdy, Ada!"\n\`\`\`\n\n**Multiple return values** — Python can return several values at once using a tuple:\n\n\`\`\`python\ndef min_max(numbers):\n    return min(numbers), max(numbers)\n\nlo, hi = min_max([3, 1, 4, 1, 5])\n# lo = 1, hi = 5\n\`\`\`\n\n**Docstrings** document what your function does. Put a triple-quoted string right after the def line:\n\n\`\`\`python\ndef calculate_bmi(weight, height):\n    """Calculate Body Mass Index.\n    \n    Args:\n        weight: weight in kg\n        height: height in meters\n    Returns:\n        BMI as a float\n    """\n    return weight / (height ** 2)\n\`\`\`\n\n**Key takeaway:** Functions make code reusable, readable, and testable. Always give them a clear name that describes what they do.`,
+    cards: [
+      { q: "How do you provide a default value for a function parameter?", a: "In the definition: def f(x, y=10):" },
+      { q: "What is a docstring?", a: 'A triple-quoted string right after def that documents the function' }
+    ],
+    exercise: {
+      prompt: "Write a function called describe_stats(numbers) that takes a list of numbers and returns a dictionary with keys 'mean', 'min', 'max', and 'range' (max minus min). Use what you learned about lists and dicts.",
+      hint: "Use sum()/len() for mean, min(), max(), and subtraction for range. Return a dict literal.",
+      solution: `def describe_stats(numbers):\n    """Return basic statistics for a list of numbers."""\n    return {\n        'mean': sum(numbers) / len(numbers),\n        'min': min(numbers),\n        'max': max(numbers),\n        'range': max(numbers) - min(numbers)\n    }`,
+      difficulty: 2
+    }
+  },
+  {
+    day: 7, title: "List Comprehensions",
+    content: `A list comprehension is a compact way to create a new list by transforming or filtering an existing one. It does the same thing as a for loop, but in a single readable line.\n\nHere's a side-by-side comparison:\n\n\`\`\`python\n# The loop way (4 lines)\nsquares = []\nfor x in range(5):\n    squares.append(x ** 2)\n# [0, 1, 4, 9, 16]\n\n# The comprehension way (1 line!)\nsquares = [x ** 2 for x in range(5)]\n# [0, 1, 4, 9, 16]\n\`\`\`\n\nThe pattern is: [expression for item in iterable]\n\nRead it like English: "give me x squared FOR each x IN range(5)"\n\n**Adding a filter** with if — only include items that pass a condition:\n\n\`\`\`python\n# Only even numbers\nevens = [x for x in range(10) if x % 2 == 0]\n# [0, 2, 4, 6, 8]\n\n# Only long words\nwords = ["hi", "hello", "hey", "greetings"]\nlong = [w for w in words if len(w) > 3]\n# ["hello", "greetings"]\n\`\`\`\n\nThe pattern with filter: [expression for item in iterable if condition]\n\n**Dict comprehensions** work the same way but produce a dictionary:\n\n\`\`\`python\n# Map each number to its square\nsq_dict = {x: x**2 for x in range(5)}\n# {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}\n\`\`\`\n\n**When to use comprehensions vs loops:** Comprehensions are great for simple transformations and filters. If your logic needs multiple steps, nested ifs, or side effects (like printing), stick with a regular loop.\n\n**Key takeaway:** Comprehensions are Pythonic shorthand for building lists and dicts. Pattern: [what_you_want for item in source if condition].`,
+    cards: [
+      { q: "Write a list comprehension for squares of 0-9.", a: "[x**2 for x in range(10)]" },
+      { q: "How do you add a condition to a list comprehension?", a: "Add 'if condition' at the end: [x for x in lst if x > 0]" }
+    ],
+    exercise: {
+      prompt: "Given words = ['Hello', 'WORLD', 'Python', 'DATA', 'science', 'AI'], use comprehensions to create: (1) lowercase_words -- all words in lowercase, (2) long_words -- only words with 4+ characters (original case), (3) word_lengths -- a dict mapping each word to its length.",
+      hint: "Three comprehensions: [w.lower() for ...], [w for ... if len(w) >= 4], {w: len(w) for ...}",
+      solution: `words = ['Hello', 'WORLD', 'Python', 'DATA', 'science', 'AI']\nlowercase_words = [w.lower() for w in words]\nlong_words = [w for w in words if len(w) >= 4]\nword_lengths = {w: len(w) for w in words}`,
+      difficulty: 2
+    }
+  },
+  {
+    day: 8, title: "Lambda & Built-in Functions",
+    content: `Sometimes you need a tiny throwaway function — just one expression, used once. That's what lambda functions are for. They're anonymous (no name) and fit on one line.\n\n\`\`\`python\n# Regular function\ndef double(x):\n    return x * 2\n\n# Same thing as a lambda\ndouble = lambda x: x * 2\n\ndouble(5)  # 10\n\`\`\`\n\nLambdas are most useful when passed directly to other functions, especially for sorting:\n\n\`\`\`python\nstudents = [("Alice", 88), ("Bob", 95), ("Cat", 72)]\n\n# Sort by grade (second element of each tuple)\nsorted(students, key=lambda s: s[1])\n# [("Cat", 72), ("Alice", 88), ("Bob", 95)]\n\n# Sort by grade, highest first\nsorted(students, key=lambda s: s[1], reverse=True)\n\`\`\`\n\n**Essential built-in functions** you should know:\n\n**sorted()** — returns a new sorted list (original unchanged):\n\`\`\`python\nsorted([3, 1, 2])           # [1, 2, 3]\nsorted(["b", "a", "c"])     # ["a", "b", "c"]\n\`\`\`\n\n**zip()** — pairs up items from two (or more) lists, like a zipper:\n\`\`\`python\nnames = ["Ada", "Bob"]\nages = [30, 25]\nlist(zip(names, ages))  # [("Ada", 30), ("Bob", 25)]\n\n# Great for creating dicts from two lists!\ndict(zip(names, ages))  # {"Ada": 30, "Bob": 25}\n\`\`\`\n\n**map()** — apply a function to every item:\n\`\`\`python\nnums = [1, 2, 3]\nlist(map(str, nums))  # ["1", "2", "3"]\n\`\`\`\n\n**filter()** — keep only items that pass a test:\n\`\`\`python\nnums = [-2, -1, 0, 1, 2]\nlist(filter(lambda x: x > 0, nums))  # [1, 2]\n\`\`\`\n\n**Pro tip:** In modern Python, list comprehensions often replace map() and filter() and are more readable.\n\n**Key takeaway:** Use lambdas for quick one-line functions, especially with sorted(). zip() is incredibly useful for combining parallel lists.`,
+    cards: [
+      { q: "What is a lambda function?", a: "An anonymous one-line function: lambda x: x*2" },
+      { q: "What does zip() do?", a: "Pairs up elements from two or more iterables into tuples" }
+    ],
+    exercise: {
+      prompt: "Given students = [('Alice', 88), ('Bob', 95), ('Cat', 72), ('Dan', 91)]: (1) Sort by grade descending into ranked (use sorted + lambda), (2) Use zip to create a dict mapping rank (1,2,3,4) to student name, called rank_map.",
+      hint: "sorted(students, key=lambda x: x[1], reverse=True). Then zip(range(1, len+1), [name for name, grade in ranked]).",
+      solution: `students = [('Alice', 88), ('Bob', 95), ('Cat', 72), ('Dan', 91)]\nranked = sorted(students, key=lambda x: x[1], reverse=True)\nrank_map = dict(zip(range(1, len(ranked)+1), [name for name, grade in ranked]))`,
+      difficulty: 3
+    }
+  },
+  {
+    day: 9, title: "File I/O & CSV Basics",
+    content: `Data science starts with loading data from files. The most common format is CSV (Comma-Separated Values) — a simple text file where each line is a row and values are separated by commas.\n\n**Reading text files** — always use the with statement. It automatically closes the file when you're done, even if an error occurs:\n\n\`\`\`python\n# Read entire file as one string\nwith open("data.txt") as f:\n    content = f.read()\n\n# Read line by line (better for large files)\nwith open("data.txt") as f:\n    for line in f:\n        print(line.strip())  # strip removes newline\n\`\`\`\n\nWithout with, you'd need to remember to call f.close() manually — easy to forget!\n\n**Reading CSV files** with the built-in csv module:\n\n\`\`\`python\nimport csv\n\n# csv.reader gives you lists\nwith open("data.csv") as f:\n    reader = csv.reader(f)\n    header = next(reader)  # first row = column names\n    for row in reader:\n        print(row)  # each row is a list of strings\n\n# csv.DictReader gives you dictionaries (much nicer!)\nwith open("data.csv") as f:\n    reader = csv.DictReader(f)\n    for row in reader:\n        print(row["name"], row["age"])\n\`\`\`\n\nDictReader automatically uses the first row as keys, so each row becomes a dict like {"name": "Ada", "age": "30"}. Notice that all values are strings — you need to convert numbers yourself with int() or float().\n\n**Writing files:**\n\n\`\`\`python\nwith open("output.txt", "w") as f:\n    f.write("Hello, file!\\n")\n    f.write("Another line\\n")\n\`\`\`\n\nThe "w" mode means write (creates or overwrites). Use "a" to append to an existing file.\n\n**Coming soon:** Pandas (Day 16+) makes all of this much easier with a single pd.read_csv() call!\n\n**Key takeaway:** Always use with open(...) for file handling. csv.DictReader is great for CSV files because it gives you named access to columns.`,
+    cards: [
+      { q: "Why use 'with open(...)' instead of just open()?", a: "It automatically closes the file, even if an error occurs" },
+      { q: "What does csv.DictReader give you?", a: "An iterator of dictionaries, one per row, keyed by column headers" }
+    ],
+    exercise: {
+      prompt: "Write a function parse_csv_string(csv_text) that takes a multi-line CSV string (first line = headers) and returns a list of dicts. Example: \"name,age\\nAlice,30\\nBob,25\" -> [{'name':'Alice','age':'30'}, {'name':'Bob','age':'25'}]. Use only string methods (no csv module).",
+      hint: "Split by '\\n' to get rows. First row is headers (split by ','). For each remaining row, zip headers with values.",
+      solution: `def parse_csv_string(csv_text):\n    lines = csv_text.strip().split("\\n")\n    headers = lines[0].split(",")\n    result = []\n    for line in lines[1:]:\n        values = line.split(",")\n        result.append(dict(zip(headers, values)))\n    return result`,
+      difficulty: 3
+    }
+  },
+  {
+    day: 10, title: "Error Handling & Debugging",
+    content: `Errors are inevitable, especially in data science where you're dealing with messy, unpredictable data. Python's try/except blocks let you handle errors gracefully instead of crashing.\n\n**The basic pattern:**\n\n\`\`\`python\ntry:\n    # code that might fail\n    result = 10 / 0\nexcept ZeroDivisionError:\n    # what to do if that specific error happens\n    result = 0\n    print("Can't divide by zero!")\n\`\`\`\n\nWithout try/except, dividing by zero would crash your whole program. With it, you catch the error and handle it however you want.\n\n**You can catch different types of errors:**\n\n\`\`\`python\ntry:\n    value = int("hello")  # can't convert text to int!\nexcept ValueError:\n    value = 0\n    print("Not a valid number")\nexcept TypeError:\n    value = 0\n    print("Wrong type")\n\`\`\`\n\n**The finally block** runs no matter what — error or not. It's useful for cleanup tasks:\n\n\`\`\`python\ntry:\n    f = open("data.txt")\n    data = f.read()\nexcept FileNotFoundError:\n    print("File not found!")\n    data = ""\nfinally:\n    print("This always runs")\n\`\`\`\n\n**Common errors you'll encounter in data science:**\n• ValueError — converting "abc" to int, or invalid data\n• KeyError — accessing a dict key that doesn't exist\n• IndexError — accessing a list index that's out of range\n• TypeError — wrong type (like adding a string and a number)\n• FileNotFoundError — file doesn't exist\n\n**A practical pattern** — safely converting messy data:\n\n\`\`\`python\ndef safe_int(value, default=0):\n    try:\n        return int(value)\n    except (ValueError, TypeError):\n        return default\n\nsafe_int("42")     # 42\nsafe_int("hello")  # 0\nsafe_int("")       # 0\nsafe_int(None)     # 0\n\`\`\`\n\n**Key takeaway:** Use try/except to handle errors gracefully. Catch specific error types when possible. This pattern is essential for dealing with messy real-world data.`,
+    cards: [
+      { q: "What block runs regardless of whether an exception occurred?", a: "The finally block" },
+      { q: "How do you catch a specific error type?", a: "except ErrorType as e:" }
+    ],
+    exercise: {
+      prompt: "Write a function safe_convert(values, to_type) that tries converting each item in a list to the given type (e.g. int, float). If conversion fails, use None instead. Return the cleaned list. Example: safe_convert(['1','abc','3',''], int) -> [1, None, 3, None].",
+      hint: "Loop through values, try to_type(v) in a try/except, catch ValueError and TypeError.",
+      solution: `def safe_convert(values, to_type):\n    result = []\n    for v in values:\n        try:\n            result.append(to_type(v))\n        except (ValueError, TypeError):\n            result.append(None)\n    return result`,
+      difficulty: 3
+    }
+  },
+  {
+    day: 11, title: "Intro to NumPy",
+    content: `NumPy (Numerical Python) is the foundation of almost all data science in Python. Its core feature is the ndarray — a powerful array that lets you do math on entire datasets at once, without writing loops.\n\n**Why not just use regular Python lists?** Speed. NumPy arrays are stored in contiguous memory and operations are written in C behind the scenes. A NumPy operation on a million numbers can be 10-100x faster than a Python loop.\n\n\`\`\`python\nimport numpy as np  # convention: always import as np\n\n# Create an array from a list\narr = np.array([1, 2, 3, 4, 5])\n\`\`\`\n\n**Vectorized operations** — the magic of NumPy. Instead of looping through each element, you operate on the entire array at once:\n\n\`\`\`python\narr = np.array([10, 20, 30, 40, 50])\n\narr * 2        # array([20, 40, 60, 80, 100])\narr + 10       # array([20, 30, 40, 50, 60])\narr ** 2       # array([100, 400, 900, 1600, 2500])\narr > 25       # array([False, False, True, True, True])\n\`\`\`\n\nNotice: every operation applies to ALL elements simultaneously. No for loop needed!\n\n**Built-in statistics:**\n\n\`\`\`python\narr.mean()     # 30.0 — average\narr.std()      # 14.14 — standard deviation\narr.sum()      # 150 — total\narr.min()      # 10\narr.max()      # 50\n\`\`\`\n\n**Array properties:**\n\n\`\`\`python\narr.shape      # (5,) — dimensions\narr.dtype      # int64 — data type of elements\narr.size       # 5 — total number of elements\n\`\`\`\n\n**Key takeaway:** NumPy replaces slow Python loops with fast vectorized operations. Think "operate on the whole array at once" instead of "loop through each element."`,
+    cards: [
+      { q: "Why is NumPy faster than Python lists for math?", a: "Vectorized operations on contiguous memory (written in C under the hood)" },
+      { q: "How do you import NumPy by convention?", a: "import numpy as np" }
+    ],
+    exercise: {
+      prompt: "Using NumPy: given prices = [10.5, 23.0, 7.25, 45.0, 12.75, 8.0], create an array and compute: (1) prices with 20% tax (multiply by 1.2), (2) the standard deviation, (3) how many items cost above the mean. Do NOT use loops.",
+      hint: "All operations are vectorized: arr * 1.2, arr.std(), np.sum(arr > arr.mean()) or (arr > arr.mean()).sum()",
+      solution: `import numpy as np\n\nprices = np.array([10.5, 23.0, 7.25, 45.0, 12.75, 8.0])\nwith_tax = prices * 1.2\nstd_dev = prices.std()\nabove_mean_count = (prices > prices.mean()).sum()`,
+      difficulty: 2
+    }
+  },
+  {
+    day: 12, title: "Creating NumPy Arrays",
+    content: `You'll rarely type out array values by hand. NumPy gives you many ways to generate arrays automatically.\n\n**Arrays of zeros and ones** — useful for initialization:\n\n\`\`\`python\nimport numpy as np\n\nnp.zeros(5)        # [0. 0. 0. 0. 0.]\nnp.ones(3)         # [1. 1. 1.]\nnp.zeros((3, 4))   # 3 rows, 4 columns of zeros\nnp.ones((2, 2))    # 2x2 matrix of ones\n\`\`\`\n\nNotice: for 2D arrays, the shape is a tuple (rows, cols) — that's why there are double parentheses.\n\n**Sequences of numbers:**\n\n\`\`\`python\n# arange — like range(), but for arrays\nnp.arange(5)         # [0, 1, 2, 3, 4]\nnp.arange(2, 10, 2)  # [2, 4, 6, 8] — start, stop, step\n\n# linspace — evenly spaced points between two values\nnp.linspace(0, 1, 5)  # [0. 0.25 0.5 0.75 1.]\nnp.linspace(0, 100, 3) # [0. 50. 100.]\n\`\`\`\n\nThe key difference: arange uses a step size ("every 2"), while linspace uses a total count ("give me exactly 5 points between 0 and 1"). linspace is great for generating x-values for plots.\n\n**Random numbers** — essential for simulations and testing:\n\n\`\`\`python\nnp.random.rand(3)       # 3 random floats between 0-1\nnp.random.rand(2, 3)    # 2x3 matrix of random 0-1\nnp.random.randn(3)      # 3 random from normal distribution\nnp.random.randint(1, 7, size=10)  # 10 random ints 1-6\n\`\`\`\n\n**The shape attribute** tells you an array's dimensions:\n\n\`\`\`python\na = np.array([1, 2, 3])        # shape: (3,) — 1D\nb = np.array([[1,2],[3,4]])    # shape: (2, 2) — 2D\nc = np.zeros((3, 4, 5))        # shape: (3, 4, 5) — 3D\n\`\`\`\n\n**Key takeaway:** Use zeros/ones for initialization, arange for step-based sequences, linspace for point-count-based sequences, and random for generating test data.`,
+    cards: [
+      { q: "What's the difference between np.arange and np.linspace?", a: "arange uses step size; linspace uses number of points" },
+      { q: "How do you create a 3x3 matrix of zeros?", a: "np.zeros((3, 3))" }
+    ],
+    exercise: {
+      prompt: "Create a function make_grid(rows, cols, fill='zeros') that returns a NumPy array. If fill='zeros', use zeros. If fill='ones', use ones. If fill='random', use random values 0-1. If fill='sequence', fill with 1 through rows*cols reshaped to the grid shape.",
+      hint: "Use if/elif. For 'sequence': np.arange(1, rows*cols+1).reshape(rows, cols). For random: np.random.rand(rows, cols).",
+      solution: `import numpy as np\n\ndef make_grid(rows, cols, fill='zeros'):\n    if fill == 'zeros':\n        return np.zeros((rows, cols))\n    elif fill == 'ones':\n        return np.ones((rows, cols))\n    elif fill == 'random':\n        return np.random.rand(rows, cols)\n    elif fill == 'sequence':\n        return np.arange(1, rows*cols+1).reshape(rows, cols)`,
+      difficulty: 2
+    }
+  },
+  {
+    day: 13, title: "NumPy Indexing & Slicing",
+    content: `Just like lists, you can select individual elements or ranges from NumPy arrays. But NumPy adds a powerful trick: boolean indexing.\n\n**1D array indexing** works just like lists:\n\n\`\`\`python\narr = np.array([10, 20, 30, 40, 50])\narr[0]      # 10 — first element\narr[-1]     # 50 — last element\narr[1:3]    # [20, 30] — slice\n\`\`\`\n\n**2D array indexing** uses [row, column]:\n\n\`\`\`python\nmat = np.array([\n    [1, 2, 3],\n    [4, 5, 6],\n    [7, 8, 9]\n])\n\nmat[0, 0]     # 1 — top-left\nmat[1, 2]     # 6 — row 1, column 2\nmat[0]        # [1, 2, 3] — entire first row\nmat[:, 0]     # [1, 4, 7] — entire first column\nmat[:, -1]    # [3, 6, 9] — entire last column\nmat[0:2, 1:]  # [[2,3],[5,6]] — submatrix\n\`\`\`\n\nThe colon : means "all" — so mat[:, 0] means "all rows, column 0."\n\n**Boolean indexing** — the real superpower. You can use a condition to filter an array:\n\n\`\`\`python\narr = np.array([10, 20, 30, 40, 50])\n\n# Create a boolean mask\nmask = arr > 25\n# array([False, False, True, True, True])\n\n# Use the mask to filter\narr[mask]       # array([30, 40, 50])\narr[arr > 25]   # same thing, in one line\n\`\`\`\n\nThis is incredibly powerful for data science! "Give me all temperatures above 100" or "find all prices that are negative" — done in one line.\n\n**Combining conditions** with & (and) and | (or):\n\n\`\`\`python\narr[(arr > 20) & (arr < 50)]  # [30, 40]\narr[(arr < 15) | (arr > 45)]  # [10, 50]\n\`\`\`\n\nImportant: use & and | (not and/or), and wrap each condition in parentheses.\n\n**Key takeaway:** Boolean indexing lets you filter arrays with conditions in a single line. This is the same pattern Pandas uses for filtering DataFrames.`,
+    cards: [
+      { q: "How do you select all elements greater than 5 from a NumPy array?", a: "arr[arr > 5] -- this is called boolean indexing" },
+      { q: "How do you select the entire first column of a 2D array?", a: "mat[:, 0]" }
+    ],
+    exercise: {
+      prompt: "Given a 2D array of student grades (rows=students, cols=assignments):\ngrades = np.array([[85,90,78],[92,88,95],[70,65,80],[98,92,89]])\nFind: (1) the average grade per student (row means), (2) which students have an average above 85 (boolean array), (3) extract only those high-performing students' full rows into honor_roll.",
+      hint: "row_means = grades.mean(axis=1). Boolean index: mask = row_means > 85. honor_roll = grades[mask].",
+      solution: `import numpy as np\n\ngrades = np.array([[85,90,78],[92,88,95],[70,65,80],[98,92,89]])\nstudent_avgs = grades.mean(axis=1)\nhigh_performers = student_avgs > 85\nhonor_roll = grades[high_performers]`,
+      difficulty: 3
+    }
+  },
+  {
+    day: 14, title: "NumPy Math & Statistics",
+    content: `NumPy has all the statistical functions you need for data analysis built right in. These work on entire arrays instantly.\n\n**Basic statistics:**\n\n\`\`\`python\narr = np.array([14, 23, 8, 42, 31])\n\narr.sum()      # 118 — total\narr.mean()     # 23.6 — average\narr.std()      # 11.87 — standard deviation\narr.var()      # 140.96 — variance (std squared)\narr.min()      # 8\narr.max()      # 42\nnp.median(arr) # 23.0 — middle value\n\`\`\`\n\n**Finding positions** — sometimes you need the INDEX of the min/max, not the value:\n\n\`\`\`python\narr.argmin()   # 2 — index of minimum (8 is at position 2)\narr.argmax()   # 3 — index of maximum (42 is at position 3)\n\`\`\`\n\nThis is very useful: "which student scored highest?" or "which day had the lowest sales?"\n\n**The axis parameter** — for 2D arrays, you can compute stats along rows or columns:\n\n\`\`\`python\nmat = np.array([[1, 2, 3],\n                [4, 5, 6]])\n\nmat.sum()          # 21 — sum of everything\nmat.sum(axis=0)    # [5, 7, 9] — sum each column (down)\nmat.sum(axis=1)    # [6, 15] — sum each row (across)\n\`\`\`\n\nRemember: axis=0 means "along rows" (collapse rows → one value per column). axis=1 means "along columns" (collapse columns → one value per row).\n\n**Matrix operations** — for linear algebra:\n\n\`\`\`python\na = np.array([[1, 2], [3, 4]])\nb = np.array([[5, 6], [7, 8]])\n\na + b        # element-wise addition\na * b        # element-wise multiplication\na @ b        # matrix multiplication (dot product)\na.T          # transpose (flip rows and columns)\n\`\`\`\n\n**Key takeaway:** NumPy gives you one-line statistics on entire arrays. Use axis=0 for column-wise and axis=1 for row-wise operations. argmax/argmin return positions, not values.`,
+    cards: [
+      { q: "What does argmax() return?", a: "The INDEX of the maximum value, not the value itself" },
+      { q: "How do you do matrix multiplication in NumPy?", a: "Use the @ operator: A @ B" }
+    ],
+    exercise: {
+      prompt: "Write a function normalize(arr) that takes a NumPy array and returns it normalized to 0-1 range using min-max scaling: (x - min) / (max - min). Also write z_score(arr) that returns the z-score normalized version: (x - mean) / std. Handle the edge case where all values are the same (return zeros).",
+      hint: "For edge case: check if max == min (or std == 0) and return np.zeros_like(arr).",
+      solution: `import numpy as np\n\ndef normalize(arr):\n    if arr.max() == arr.min():\n        return np.zeros_like(arr, dtype=float)\n    return (arr - arr.min()) / (arr.max() - arr.min())\n\ndef z_score(arr):\n    if arr.std() == 0:\n        return np.zeros_like(arr, dtype=float)\n    return (arr - arr.mean()) / arr.std()`,
+      difficulty: 3
+    }
+  },
+  {
+    day: 15, title: "NumPy Broadcasting & Reshaping",
+    content: `Broadcasting is NumPy's clever trick for doing math on arrays of different shapes without copying data. Reshaping lets you rearrange arrays into different dimensions.\n\n**Broadcasting** — when you combine arrays of different shapes, NumPy automatically "stretches" the smaller one to match:\n\n\`\`\`python\narr = np.array([[1, 2, 3],\n                [4, 5, 6]])\n\n# Scalar broadcast — adds 10 to every element\narr + 10       # [[11,12,13],[14,15,16]]\n\n# 1D broadcast — multiplies each column differently\narr * [1, 2, 3]  # [[1,4,9],[4,10,18]]\n\`\`\`\n\nThink of it like this: the scalar 10 gets "stretched" into [[10,10,10],[10,10,10]] to match arr's shape. The 1D array [1,2,3] gets repeated for each row.\n\n**Reshaping** — rearrange elements into a new shape (same total elements):\n\n\`\`\`python\narr = np.arange(12)  # [0,1,2,...,11]\n\narr.reshape(3, 4)     # 3 rows, 4 columns\n# [[ 0, 1, 2, 3],\n#  [ 4, 5, 6, 7],\n#  [ 8, 9,10,11]]\n\narr.reshape(4, 3)     # 4 rows, 3 columns\narr.reshape(2, 6)     # 2 rows, 6 columns\n\narr.reshape(-1, 2)    # -1 means "figure it out"\n# automatically becomes (6, 2)\n\`\`\`\n\nThe -1 trick is handy: it tells NumPy to calculate that dimension automatically based on the total number of elements.\n\n**Stacking** — combine multiple arrays:\n\n\`\`\`python\na = np.array([1, 2, 3])\nb = np.array([4, 5, 6])\n\nnp.vstack([a, b])  # vertical stack → 2x3\n# [[1, 2, 3],\n#  [4, 5, 6]]\n\nnp.hstack([a, b])  # horizontal stack → (6,)\n# [1, 2, 3, 4, 5, 6]\n\`\`\`\n\n**Key takeaway:** Broadcasting lets you avoid writing loops when doing math on arrays of different sizes. Reshaping rearranges data without copying it. Use -1 to auto-calculate one dimension.`,
+    cards: [
+      { q: "What does reshape(-1, 2) do?", a: "Creates array with 2 columns; -1 means 'figure out the rows automatically'" },
+      { q: "What is broadcasting?", a: "NumPy's ability to operate on arrays of different shapes by auto-expanding dimensions" }
+    ],
+    exercise: {
+      prompt: "You have daily sales for 3 stores over 7 days as a flat list: sales = list(range(1, 22)) -> [1..21]. Reshape into a 3x7 array (3 stores, 7 days). Then use broadcasting to apply per-store multipliers [1.0, 1.1, 1.2] (each row scaled differently). Finally, stack a row of column totals at the bottom using vstack.",
+      hint: "Reshape to (3,7). Multipliers need shape (3,1) for row-wise broadcasting: np.array([[1.0],[1.1],[1.2]]). Use np.vstack([adjusted, adjusted.sum(axis=0, keepdims=True)]).",
+      solution: `import numpy as np\n\nsales = np.arange(1, 22).reshape(3, 7)\nmultipliers = np.array([[1.0], [1.1], [1.2]])\nadjusted = sales * multipliers\ntotals = adjusted.sum(axis=0, keepdims=True)\nfinal = np.vstack([adjusted, totals])`,
+      difficulty: 4
+    }
+  },
+  {
+    day: 16, title: "Intro to Pandas",
+    content: `Pandas is the most important library for data science in Python. It gives you the DataFrame — think of it as a supercharged spreadsheet that you control with code.\n\nPandas is built on top of NumPy, so it's fast. But it adds something crucial: labels. Instead of just row 0, column 0, you can say "the age column" or "the row for Alice."\n\n**Series** — a single labeled column of data:\n\n\`\`\`python\nimport pandas as pd  # convention: import as pd\n\ntemps = pd.Series([72, 68, 75, 80], \n                  index=["Mon","Tue","Wed","Thu"])\ntemps["Wed"]    # 75\ntemps.mean()    # 73.75\n\`\`\`\n\n**DataFrame** — a full table with labeled rows and columns. The most common way to create one is from a dictionary:\n\n\`\`\`python\ndf = pd.DataFrame({\n    "name": ["Ada", "Bob", "Cat"],\n    "age": [30, 25, 35],\n    "city": ["NYC", "LA", "CHI"]\n})\n\`\`\`\n\nThis creates a table that looks like:\n|   | name | age | city |\n|---|------|-----|------|\n| 0 | Ada  | 30  | NYC  |\n| 1 | Bob  | 25  | LA   |\n| 2 | Cat  | 35  | CHI  |\n\n**Accessing columns:**\n\n\`\`\`python\ndf["name"]           # returns a Series\ndf[["name", "age"]]  # returns a DataFrame with 2 columns\n\`\`\`\n\n**Quick stats:**\n\n\`\`\`python\ndf["age"].mean()     # 30.0\ndf["age"].max()      # 35\ndf.describe()        # summary stats for all numeric columns\n\`\`\`\n\n**Key takeaway:** Pandas = labeled data. Series is a 1D labeled array. DataFrame is a 2D labeled table. You'll use DataFrames for almost everything in data analysis.`,
+    cards: [
+      { q: "What are the two main Pandas data structures?", a: "Series (1D labeled array) and DataFrame (2D labeled table)" },
+      { q: "How do you import Pandas by convention?", a: "import pandas as pd" }
+    ],
+    exercise: {
+      prompt: "Create a DataFrame called employees from this data: names=['Alice','Bob','Cat','Dan','Eve'], departments=['Eng','Sales','Eng','Sales','Eng'], salaries=[95000, 72000, 88000, 68000, 105000], years_exp=[5,3,4,2,8]. Then add a column 'salary_per_year' = salary / years_exp.",
+      hint: "pd.DataFrame({'col': list, ...}). New column: df['salary_per_year'] = df['salary'] / df['years_exp'].",
+      solution: `import pandas as pd\n\nemployees = pd.DataFrame({\n    'name': ['Alice','Bob','Cat','Dan','Eve'],\n    'department': ['Eng','Sales','Eng','Sales','Eng'],\n    'salary': [95000, 72000, 88000, 68000, 105000],\n    'years_exp': [5, 3, 4, 2, 8]\n})\nemployees['salary_per_year'] = employees['salary'] / employees['years_exp']`,
+      difficulty: 2
+    }
+  },
+  {
+    day: 17, title: "Reading Data with Pandas",
+    content: `In real data science, you rarely type data by hand. You load it from files. Pandas makes this incredibly easy.\n\n**Reading files** — one line for each format:\n\n\`\`\`python\ndf = pd.read_csv("data.csv")       # comma-separated\ndf = pd.read_csv("data.tsv", sep="\\t")  # tab-separated\ndf = pd.read_excel("data.xlsx")    # Excel files\ndf = pd.read_json("data.json")     # JSON files\n\`\`\`\n\n**The first thing you should ALWAYS do** after loading data is inspect it. These five commands give you a complete picture:\n\n\`\`\`python\ndf.head()       # first 5 rows — see what the data looks like\ndf.head(10)     # first 10 rows\ndf.tail(3)      # last 3 rows\n\ndf.shape        # (rows, columns) — how big is it?\n\ndf.info()       # column names, types, and missing values\n# Shows: column name, non-null count, dtype\n\ndf.describe()   # summary statistics (mean, std, min, max)\n# Only for numeric columns\n\ndf.columns      # list all column names\ndf.dtypes       # data type of each column\n\`\`\`\n\n**Why this matters:** Data is often messier than you expect. Columns might have wrong types (numbers stored as strings), missing values, or unexpected content. These inspection commands help you catch problems early.\n\n**Useful read_csv options:**\n\n\`\`\`python\n# Specify which column to use as the index\ndf = pd.read_csv("data.csv", index_col="id")\n\n# Parse dates automatically\ndf = pd.read_csv("data.csv", parse_dates=["date"])\n\n# Only read specific columns\ndf = pd.read_csv("data.csv", usecols=["name", "age"])\n\n# Handle different missing value markers\ndf = pd.read_csv("data.csv", na_values=["N/A", "missing"])\n\`\`\`\n\n**Key takeaway:** Always inspect your data right after loading with head(), shape, info(), and describe(). This habit will save you hours of debugging.`,
+    cards: [
+      { q: "What's the first thing you should do after loading a DataFrame?", a: "Run df.head() and df.info() to inspect the data" },
+      { q: "How do you read a CSV file into a DataFrame?", a: "pd.read_csv('filename.csv')" }
+    ],
+    exercise: {
+      prompt: "Write a function inspect_df(df) that returns a dictionary summary with: 'rows' (row count), 'cols' (column count), 'dtypes' (dict of column: dtype string), 'null_counts' (dict of column: null count), and 'numeric_summary' (dict of column: {'mean': x, 'std': y} for numeric cols only).",
+      hint: "df.shape for rows/cols. df.dtypes.to_dict(). df.isnull().sum().to_dict(). df.select_dtypes(include='number') for numeric.",
+      solution: `import pandas as pd\n\ndef inspect_df(df):\n    numeric = df.select_dtypes(include='number')\n    return {\n        'rows': df.shape[0],\n        'cols': df.shape[1],\n        'dtypes': {col: str(dt) for col, dt in df.dtypes.items()},\n        'null_counts': df.isnull().sum().to_dict(),\n        'numeric_summary': {\n            col: {'mean': df[col].mean(), 'std': df[col].std()}\n            for col in numeric.columns\n        }\n    }`,
+      difficulty: 3
+    }
+  },
+  {
+    day: 18, title: "Selecting Data in Pandas",
+    content: `Selecting specific rows and columns is the most common Pandas operation. There are several ways to do it, each for different situations.\n\n**Selecting columns:**\n\n\`\`\`python\ndf["name"]              # one column → returns a Series\ndf[["name", "age"]]     # multiple columns → returns a DataFrame\n\`\`\`\n\nNote the double brackets for multiple columns — you're passing a list of column names.\n\n**Selecting rows with .loc and .iloc:**\n\nThese are the two main row selectors. The difference is simple:\n• .loc — uses labels (names/index values)\n• .iloc — uses integer positions (0, 1, 2...)\n\n\`\`\`python\n# .loc — label-based\ndf.loc[0]                 # row with index label 0\ndf.loc[0:2]               # rows 0 through 2 INCLUSIVE\ndf.loc[0, "name"]         # row 0, column "name"\ndf.loc[0:2, ["name","age"]] # rows 0-2, specific columns\n\n# .iloc — position-based  \ndf.iloc[0]                # first row\ndf.iloc[0:2]              # first 2 rows (EXCLUSIVE of 2)\ndf.iloc[0, 1]             # row 0, column position 1\ndf.iloc[0:3, 0:2]         # first 3 rows, first 2 columns\n\`\`\`\n\nImportant difference: loc[0:2] includes row 2, but iloc[0:2] does NOT (just like list slicing).\n\n**Boolean filtering** — the most powerful selection method. Use a condition to get matching rows:\n\n\`\`\`python\n# Single condition\ndf[df["age"] > 30]\n\n# Multiple conditions — use & (and) or | (or)\n# MUST wrap each condition in parentheses!\ndf[(df["age"] > 25) & (df["city"] == "NYC")]\ndf[(df["age"] < 20) | (df["age"] > 60)]\n\n# Check if value is in a list\ndf[df["city"].isin(["NYC", "LA"])]\n\n# String conditions\ndf[df["name"].str.contains("A")]\ndf[df["name"].str.startswith("A")]\n\`\`\`\n\n**Key takeaway:** Use df["col"] for columns, .loc for label-based selection, .iloc for position-based, and df[condition] for filtering rows. Boolean filtering is the most common pattern.`,
+    cards: [
+      { q: "What's the difference between .loc and .iloc?", a: ".loc is label-based; .iloc is integer position-based" },
+      { q: "How do you filter rows where age > 30?", a: 'df[df["age"] > 30]' }
+    ],
+    exercise: {
+      prompt: "Using the employees DataFrame from Day 16: (1) select only Eng department employees, (2) find the highest-paid employee's name, (3) get all employees with above-average salary, stored as high_earners. Use Pandas filtering, not loops.",
+      hint: "df[df['department']=='Eng']. df.loc[df['salary'].idxmax(), 'name']. df[df['salary'] > df['salary'].mean()].",
+      solution: `eng_employees = employees[employees['department'] == 'Eng']\nhighest_paid_name = employees.loc[employees['salary'].idxmax(), 'name']\nhigh_earners = employees[employees['salary'] > employees['salary'].mean()]`,
+      difficulty: 3
+    }
+  },
+  {
+    day: 19, title: "Adding & Modifying Columns",
+    content: `DataFrames are easy to modify. You can add new columns, transform existing ones, and derive calculated fields — all without loops.\n\n**Creating a new column** from a calculation:\n\n\`\`\`python\ndf["birth_year"] = 2025 - df["age"]\ndf["name_upper"] = df["name"].str.upper()\ndf["salary_k"] = df["salary"] / 1000\n\`\`\`\n\nJust assign to a new column name and Pandas creates it automatically.\n\n**Conditional columns** — when the new value depends on a condition:\n\n\`\`\`python\nimport numpy as np\n\n# Simple two-way condition with np.where\ndf["is_senior"] = np.where(df["age"] >= 65, "Yes", "No")\n# np.where(condition, value_if_true, value_if_false)\n\n# Multiple conditions with np.select\nconditions = [\n    df["age"] < 30,\n    df["age"] < 50,\n    df["age"] >= 50\n]\nchoices = ["Young", "Middle", "Senior"]\ndf["age_group"] = np.select(conditions, choices)\n\`\`\`\n\n**Using .apply() with a function** — for more complex logic:\n\n\`\`\`python\ndef categorize(row):\n    if row["salary"] > 100000 and row["years_exp"] > 5:\n        return "Senior Leader"\n    elif row["salary"] > 80000:\n        return "Mid-Level"\n    else:\n        return "Junior"\n\ndf["level"] = df.apply(categorize, axis=1)\n# axis=1 means apply to each row\n\`\`\`\n\n**Other common column operations:**\n\n\`\`\`python\n# Rename columns\ndf = df.rename(columns={"name": "full_name", "age": "years"})\n\n# Drop columns\ndf = df.drop(columns=["temp_column", "unused"])\n\n# Reorder columns\ndf = df[[\"name\", \"age\", \"city\", \"salary\"]]\n\`\`\`\n\n**Pro tip:** np.where is much faster than .apply() because it's vectorized. Use .apply() only when you need complex row-by-row logic.\n\n**Key takeaway:** Create columns with simple assignment. Use np.where for two-way conditions, np.select for multiple conditions, and .apply() for complex logic.`,
+    cards: [
+      { q: "How do you create a new column based on a condition?", a: 'np.where(condition, value_if_true, value_if_false) or .apply(lambda)' },
+      { q: "How do you remove a column from a DataFrame?", a: 'df.drop(columns=["col_name"])' }
+    ],
+    exercise: {
+      prompt: "Write a function categorize_employees(df) that takes the employees DataFrame and returns it with 3 new columns: (1) 'seniority' -- 'Junior' if years_exp < 3, 'Mid' if 3-5, 'Senior' if > 5; (2) 'salary_band' -- 'Low' if < 75k, 'Mid' if 75k-95k, 'High' if > 95k; (3) 'above_dept_avg' -- True/False whether salary is above their department's average.",
+      hint: "Use np.select with conditions lists, or nested np.where. For dept avg: df.groupby('department')['salary'].transform('mean').",
+      solution: `import numpy as np\nimport pandas as pd\n\ndef categorize_employees(df):\n    df = df.copy()\n    df['seniority'] = np.select(\n        [df['years_exp'] < 3, df['years_exp'] <= 5],\n        ['Junior', 'Mid'],\n        default='Senior'\n    )\n    df['salary_band'] = np.select(\n        [df['salary'] < 75000, df['salary'] <= 95000],\n        ['Low', 'Mid'],\n        default='High'\n    )\n    dept_avg = df.groupby('department')['salary'].transform('mean')\n    df['above_dept_avg'] = df['salary'] > dept_avg\n    return df`,
+      difficulty: 4
+    }
+  },
+  {
+    day: 20, title: "Handling Missing Data",
+    content: `Real-world data is messy. Columns have gaps, values are missing, and sensors fail. Pandas represents missing data as NaN (Not a Number). Learning to handle it is essential.\n\n**Detecting missing data:**\n\n\`\`\`python\ndf.isnull()          # True/False for every cell\ndf.isnull().sum()    # count NaNs per column\ndf.isnull().sum().sum()  # total NaNs in entire DataFrame\n\ndf["age"].isnull()   # True where age is missing\n\`\`\`\n\n**Strategy 1: Drop rows with missing data**\n\nSimple but you lose data. Good when only a few rows have NaNs:\n\n\`\`\`python\ndf.dropna()                    # drop ANY row with ANY NaN\ndf.dropna(subset=["age"])      # only drop if age is NaN\ndf.dropna(thresh=3)            # keep rows with at least 3 non-NaN values\n\`\`\`\n\n**Strategy 2: Fill missing values**\n\nReplace NaN with a sensible value:\n\n\`\`\`python\n# Fill with a constant\ndf["age"].fillna(0)\ndf["name"].fillna("Unknown")\n\n# Fill with a statistic (most common for numeric data)\ndf["age"].fillna(df["age"].mean())     # average\ndf["age"].fillna(df["age"].median())   # middle value (better for skewed data)\n\n# Fill with previous/next value (great for time series)\ndf.fillna(method="ffill")    # forward fill\ndf.fillna(method="bfill")    # backward fill\n\`\`\`\n\n**How to decide?** Here's a practical guide:\n• Few missing values in a large dataset → drop the rows\n• Numeric column → fill with median (robust to outliers) or mean\n• Categorical column → fill with mode (most common value) or "Unknown"\n• Time series → forward fill (assume yesterday's value continues)\n• Critical identifier column (like ID) → drop the row\n\n**Checking before and after:**\n\n\`\`\`python\nprint(f"Before: {df.isnull().sum().sum()} missing values")\ndf["age"] = df["age"].fillna(df["age"].median())\nprint(f"After: {df.isnull().sum().sum()} missing values")\n\`\`\`\n\n**Key takeaway:** Always check for missing data first with isnull().sum(). Choose your strategy per column: drop, fill with a statistic, or forward-fill for time series.`,
+    cards: [
+      { q: "How do you count missing values per column?", a: "df.isnull().sum()" },
+      { q: "What's the difference between dropna() and fillna()?", a: "dropna removes rows with NaN; fillna replaces NaN with a value" }
+    ],
+    exercise: {
+      prompt: "Write a function clean_data(df) that: (1) drops any row where more than 50% of values are NaN, (2) for numeric columns fills NaN with the column median, (3) for string columns fills NaN with 'Unknown', (4) returns the cleaned df and a dict report: {'rows_dropped': n, 'values_filled': n}.",
+      hint: "df.isnull().sum(axis=1) gives null count per row. df.select_dtypes for type selection. Count fills before/after.",
+      solution: `import pandas as pd\nimport numpy as np\n\ndef clean_data(df):\n    df = df.copy()\n    original_len = len(df)\n    threshold = len(df.columns) * 0.5\n    df = df.dropna(thresh=int(threshold + 1))\n    rows_dropped = original_len - len(df)\n    nulls_before = df.isnull().sum().sum()\n    num_cols = df.select_dtypes(include='number').columns\n    for col in num_cols:\n        df[col] = df[col].fillna(df[col].median())\n    str_cols = df.select_dtypes(include='object').columns\n    for col in str_cols:\n        df[col] = df[col].fillna('Unknown')\n    values_filled = int(nulls_before - df.isnull().sum().sum())\n    return df, {'rows_dropped': rows_dropped, 'values_filled': values_filled}`,
+      difficulty: 4
+    }
+  },
+  {
+    day: 21, title: "GroupBy & Aggregation",
+    content: `GroupBy is one of the most powerful tools in Pandas. It follows the "split-apply-combine" pattern:\n1. Split the data into groups (by a column value)\n2. Apply a function to each group\n3. Combine the results back together\n\nIt's like asking: "What's the average salary BY department?" or "How many sales PER region?"\n\n**Basic groupby:**\n\n\`\`\`python\n# Average salary per department\ndf.groupby("department")["salary"].mean()\n# department\n# Eng      96000.0\n# Sales    70000.0\n\`\`\`\n\nRead this as: "Group the data by department, then take the salary column, then calculate the mean for each group."\n\n**Multiple aggregations at once:**\n\n\`\`\`python\ndf.groupby("department").agg(\n    avg_salary=("salary", "mean"),\n    max_salary=("salary", "max"),\n    headcount=("name", "count")\n)\n\`\`\`\n\nThe .agg() method lets you give custom names to each result and apply different functions to different columns.\n\n**Grouping by multiple columns:**\n\n\`\`\`python\ndf.groupby(["department", "level"])["salary"].mean()\n# This gives the average salary for each department + level combination\n\`\`\`\n\n**value_counts()** — the quickest way to count occurrences:\n\n\`\`\`python\ndf["department"].value_counts()\n# Eng      3\n# Sales    2\n\ndf["department"].value_counts(normalize=True)  # as percentages\n# Eng      0.6\n# Sales    0.4\n\`\`\`\n\n**transform()** — apply a group operation but keep the original DataFrame shape. Very useful for comparing each value to its group:\n\n\`\`\`python\n# Add a column showing the department average for each row\ndf["dept_avg"] = df.groupby("department")["salary"].transform("mean")\n\n# Now each row has its department's average salary,\n# making it easy to compare individuals to their group\ndf["vs_dept_avg"] = df["salary"] - df["dept_avg"]\n\`\`\`\n\n**Key takeaway:** GroupBy = split-apply-combine. Use .mean(), .sum(), .count() for quick stats. Use .agg() for multiple named aggregations. Use .transform() when you need group results added back to every row.`,
+    cards: [
+      { q: "What pattern does groupby follow?", a: "Split-apply-combine: split data into groups, apply a function, combine results" },
+      { q: "How do you get a quick frequency count of column values?", a: 'df["col"].value_counts()' }
+    ],
+    exercise: {
+      prompt: "Write a function sales_report(df) that takes a DataFrame with columns ['product', 'region', 'quantity', 'price'] and returns a summary DataFrame with: total_revenue (quantity * price summed) per product-region combo, plus a 'pct_of_total' column showing what percent of grand total each combo represents. Sort by revenue descending.",
+      hint: "First add revenue column. groupby(['product','region'])['revenue'].sum(). Then pct = group_total / grand_total * 100. sort_values descending.",
+      solution: `import pandas as pd\n\ndef sales_report(df):\n    df = df.copy()\n    df['revenue'] = df['quantity'] * df['price']\n    summary = df.groupby(['product', 'region']).agg(\n        total_revenue=('revenue', 'sum')\n    ).reset_index()\n    grand_total = summary['total_revenue'].sum()\n    summary['pct_of_total'] = (summary['total_revenue'] / grand_total * 100).round(2)\n    return summary.sort_values('total_revenue', ascending=False).reset_index(drop=True)`,
+      difficulty: 4
+    }
+  },
+  {
+    day: 22, title: "Merging & Joining DataFrames",
+    content: `In real projects, data lives in multiple tables. Merging lets you combine them — just like SQL JOINs. This is one of the most important skills in data science.\n\n**pd.merge()** — combine two DataFrames based on a shared column (key):\n\n\`\`\`python\norders = pd.DataFrame({\n    "order_id": [1, 2, 3],\n    "customer_id": [101, 102, 101],\n    "product": ["Widget", "Gadget", "Widget"]\n})\n\ncustomers = pd.DataFrame({\n    "customer_id": [101, 102, 103],\n    "name": ["Ada", "Bob", "Cat"]\n})\n\n# Merge on the shared column\npd.merge(orders, customers, on="customer_id")\n\`\`\`\n\n**Join types** — control what happens when there's no match:\n\n• inner (default) — only rows that match in BOTH tables\n• left — keep ALL rows from left table, fill NaN for unmatched right\n• right — keep ALL rows from right table\n• outer — keep ALL rows from BOTH tables\n\n\`\`\`python\npd.merge(orders, customers, on="customer_id", how="left")\npd.merge(orders, customers, on="customer_id", how="inner")\n\`\`\`\n\nLeft join is the most common — "give me all my orders, and add customer info where available."\n\n**When column names differ:**\n\n\`\`\`python\npd.merge(orders, customers, \n         left_on="cust_id", right_on="customer_id")\n\`\`\`\n\n**pd.concat()** — stack DataFrames on top of each other or side by side:\n\n\`\`\`python\n# Stack rows (like combining monthly reports)\nall_data = pd.concat([jan_df, feb_df, mar_df])\n\n# Stack columns (put side by side)\ncombined = pd.concat([df1, df2], axis=1)\n\`\`\`\n\n**Merge vs Concat:** merge combines based on matching values in a key column (like a database join). concat simply stacks DataFrames together without looking at values.\n\n**Key takeaway:** Use merge when tables share a key column. Use left join to keep all rows from your primary table. Use concat to stack identical tables together.`,
+    cards: [
+      { q: "What's the difference between merge and concat?", a: "merge joins on a key column (like SQL); concat stacks DataFrames vertically or horizontally" },
+      { q: "What does how='left' do in pd.merge?", a: "Keeps all rows from the left DataFrame, filling NaN for unmatched right rows" }
+    ],
+    exercise: {
+      prompt: "You have 3 DataFrames: orders (order_id, customer_id, product_id, quantity), customers (customer_id, name, city), products (product_id, name, unit_price). Write a function build_order_report(orders, customers, products) that merges all three and returns a DataFrame with columns: order_id, customer_name, city, product_name, quantity, total_price.",
+      hint: "Merge orders with customers on customer_id, then merge result with products on product_id. Rename columns and compute total = quantity * unit_price.",
+      solution: `import pandas as pd\n\ndef build_order_report(orders, customers, products):\n    merged = pd.merge(orders, customers, on='customer_id', how='left')\n    merged = pd.merge(merged, products, on='product_id', how='left')\n    merged['total_price'] = merged['quantity'] * merged['unit_price']\n    return merged.rename(columns={\n        'name_x': 'customer_name',\n        'name_y': 'product_name'\n    })[['order_id', 'customer_name', 'city', 'product_name', 'quantity', 'total_price']]`,
+      difficulty: 4
+    }
+  },
+  {
+    day: 23, title: "Intro to Matplotlib",
+    content: `Matplotlib is Python's foundational plotting library. Every other visualization tool (Seaborn, Pandas plots) is built on top of it.\n\n**The quick way** — plt.plot() for fast visualizations:\n\n\`\`\`python\nimport matplotlib.pyplot as plt\n\nplt.plot([1, 2, 3, 4], [10, 20, 25, 30])\nplt.xlabel("Month")\nplt.ylabel("Sales")\nplt.title("Monthly Sales")\nplt.show()\n\`\`\`\n\n**The better way** — fig, ax for more control:\n\n\`\`\`python\nfig, ax = plt.subplots(figsize=(8, 5))\nax.plot([1,2,3,4], [10,20,25,30], marker="o", color="blue")\nax.set_xlabel("Month")\nax.set_ylabel("Sales")\nax.set_title("Monthly Sales")\nplt.tight_layout()\n\`\`\`\n\nWhy the fig, ax style? It gives you separate control over the figure (the whole canvas) and the axes (the actual plot area). This matters when you want multiple plots.\n\n**Multiple plots (subplots):**\n\n\`\`\`python\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))\n# 1 row, 2 columns of plots\n\nax1.plot(x, y1)\nax1.set_title("Plot 1")\n\nax2.bar(categories, values)\nax2.set_title("Plot 2")\n\nplt.tight_layout()  # prevent overlapping labels\n\`\`\`\n\nFor a grid: plt.subplots(2, 2) gives you 4 plots in a 2x2 grid.\n\n**Common customizations:**\n\n\`\`\`python\n# Line styles and colors\nax.plot(x, y, color="red", linestyle="--", linewidth=2, marker="o")\n\n# Add a legend\nax.plot(x, y1, label="Sales")\nax.plot(x, y2, label="Costs")\nax.legend()\n\n# Add a grid\nax.grid(True, alpha=0.3)\n\`\`\`\n\n**Key takeaway:** Import as plt. Use fig, ax = plt.subplots() for control. Always call tight_layout() before showing. Add labels and titles to every plot.`,
+    cards: [
+      { q: "What's the conventional import for Matplotlib?", a: "import matplotlib.pyplot as plt" },
+      { q: "Why prefer fig, ax = plt.subplots() over plt.plot()?", a: "It gives explicit control over the figure and axes objects" }
+    ],
+    exercise: {
+      prompt: "Write the code to create a 2x1 subplot figure: top plot shows a line chart of months (1-12) vs temperatures [30,33,45,58,68,78,83,81,73,60,45,34]. Bottom plot shows a bar chart of the same data. Add titles, axis labels, and call tight_layout. Use the fig, ax style.",
+      hint: "fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8)). ax1.plot(...), ax2.bar(...).",
+      solution: `import matplotlib.pyplot as plt\n\nmonths = list(range(1, 13))\ntemps = [30, 33, 45, 58, 68, 78, 83, 81, 73, 60, 45, 34]\n\nfig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8))\nax1.plot(months, temps, marker='o')\nax1.set_title('Monthly Temperature - Line')\nax1.set_xlabel('Month')\nax1.set_ylabel('Temp')\nax2.bar(months, temps)\nax2.set_title('Monthly Temperature - Bar')\nax2.set_xlabel('Month')\nax2.set_ylabel('Temp')\nplt.tight_layout()`,
+      difficulty: 3
+    }
+  },
+  {
+    day: 24, title: "Common Plot Types",
+    content: `Choosing the right chart type is crucial for telling your data story. Here's when to use each one:\n\n**Scatter plot** — shows the relationship between two numeric variables. "Does age correlate with income?"\n\n\`\`\`python\nax.scatter(df["age"], df["income"], alpha=0.5)\n# alpha makes dots semi-transparent (good for overlap)\n\`\`\`\n\n**Bar chart** — compares categories. "Which department has the highest sales?"\n\n\`\`\`python\nax.bar(["Eng", "Sales", "HR"], [95000, 72000, 68000])\n# ax.barh(...) for horizontal bars\n\`\`\`\n\n**Histogram** — shows the distribution of a single numeric variable. "How are ages spread out?"\n\n\`\`\`python\nax.hist(df["age"], bins=20, edgecolor="black")\n# bins controls the number of bars\n\`\`\`\n\n**Box plot** — shows spread, median, and outliers. "How does salary vary by department?"\n\n\`\`\`python\nax.boxplot([group1_data, group2_data], labels=["A", "B"])\n# The box shows Q1 to Q3 (middle 50%)\n# The line in the box is the median\n# Dots outside the whiskers are outliers\n\`\`\`\n\n**Putting it all together** — a 4-panel dashboard:\n\n\`\`\`python\nfig, axes = plt.subplots(2, 2, figsize=(12, 10))\n\naxes[0,0].scatter(df["age"], df["income"])\naxes[0,0].set_title("Age vs Income")\n\naxes[0,1].bar(departments, avg_salaries)\naxes[0,1].set_title("Avg Salary by Dept")\n\naxes[1,0].hist(df["age"], bins=15)\naxes[1,0].set_title("Age Distribution")\n\naxes[1,1].boxplot(salary_groups, labels=dept_names)\naxes[1,1].set_title("Salary Spread")\n\nplt.tight_layout()\n\`\`\`\n\n**Quick reference:**\n• Two numeric variables → Scatter\n• Comparing categories → Bar\n• Distribution of one variable → Histogram\n• Spread and outliers → Box plot\n• Change over time → Line plot\n\n**Key takeaway:** Pick the chart that matches your question. Scatter for relationships, bar for comparisons, histogram for distributions, box for spread.`,
+    cards: [
+      { q: "When should you use a histogram vs a bar chart?", a: "Histogram for continuous distributions; bar chart for categorical comparisons" },
+      { q: "What plot type best shows the relationship between two numeric variables?", a: "Scatter plot" }
+    ],
+    exercise: {
+      prompt: "Write a function create_dashboard(df) that takes a DataFrame with columns ['age', 'income', 'department', 'satisfaction_score'] and creates a 2x2 figure: (1) scatter of age vs income, (2) bar chart of average income by department, (3) histogram of satisfaction scores, (4) boxplot of income by department. Return the figure object.",
+      hint: "fig, axes = plt.subplots(2, 2). Use df.groupby for the bar chart. axes[1,1].boxplot needs a list of arrays per department.",
+      solution: `import matplotlib.pyplot as plt\nimport pandas as pd\n\ndef create_dashboard(df):\n    fig, axes = plt.subplots(2, 2, figsize=(12, 10))\n    axes[0,0].scatter(df['age'], df['income'], alpha=0.6)\n    axes[0,0].set_title('Age vs Income')\n    dept_income = df.groupby('department')['income'].mean()\n    axes[0,1].bar(dept_income.index, dept_income.values)\n    axes[0,1].set_title('Avg Income by Dept')\n    axes[1,0].hist(df['satisfaction_score'], bins=15, edgecolor='black')\n    axes[1,0].set_title('Satisfaction Distribution')\n    depts = df['department'].unique()\n    box_data = [df[df['department']==d]['income'].values for d in depts]\n    axes[1,1].boxplot(box_data, labels=depts)\n    axes[1,1].set_title('Income by Dept')\n    plt.tight_layout()\n    return fig`,
+      difficulty: 4
+    }
+  },
+  {
+    day: 25, title: "Plotting with Pandas & Seaborn",
+    content: `While Matplotlib is powerful, it can be verbose. Pandas and Seaborn make plotting faster and prettier.\n\n**Pandas built-in plots** — quick exploration right from your DataFrame:\n\n\`\`\`python\n# One line to create common plots!\ndf["age"].plot.hist(bins=20)\ndf.plot.scatter(x="age", y="income")\ndf["department"].value_counts().plot.bar()\ndf.plot.line(x="date", y="sales")\n\`\`\`\n\nThese are great for quick exploratory analysis. For polished figures, use Seaborn.\n\n**Seaborn** adds beautiful defaults and statistical visualizations:\n\n\`\`\`python\nimport seaborn as sns\n\n# Distribution plots\nsns.histplot(df, x="age")              # enhanced histogram\nsns.histplot(df, x="age", hue="gender") # split by group!\n\n# Relationship plots\nsns.scatterplot(df, x="age", y="income", hue="department")\n\n# Categorical plots\nsns.boxplot(df, x="department", y="salary")\nsns.violinplot(df, x="department", y="salary")\n\`\`\`\n\nThe hue parameter is Seaborn's superpower — it splits your data by a category using different colors. No manual grouping needed!\n\n**Correlation heatmap** — quickly spot relationships between all numeric variables:\n\n\`\`\`python\n# The correlation matrix shows how each pair of\n# numeric columns relates (-1 to +1)\ncorr_matrix = df.corr()\n\nsns.heatmap(corr_matrix, annot=True, cmap="coolwarm")\n# annot=True shows the numbers on the heatmap\n# Values near +1 or -1 = strong relationship\n# Values near 0 = no relationship\n\`\`\`\n\n**Pairplot** — scatter plots for every pair of numeric columns. Great for discovering relationships:\n\n\`\`\`python\nsns.pairplot(df, hue="department")  # can take a while for large datasets\n\`\`\`\n\n**Key takeaway:** Use Pandas plots for quick exploration. Use Seaborn for beautiful, publication-quality visualizations. The hue parameter lets you group data by color automatically.`,
+    cards: [
+      { q: "How do you create a correlation heatmap?", a: "sns.heatmap(df.corr(), annot=True)" },
+      { q: "What's the advantage of Seaborn over raw Matplotlib?", a: "Better defaults, statistical plots, and easy DataFrame integration with hue/grouping" }
+    ],
+    exercise: {
+      prompt: "Write a function correlation_report(df) that: (1) computes the correlation matrix of all numeric columns, (2) finds the top 3 most strongly correlated pairs (absolute value, excluding self-correlations), (3) returns a list of tuples: [(col1, col2, correlation), ...] sorted by absolute correlation descending.",
+      hint: "Use df.corr(). To find pairs, iterate upper triangle. Filter where col1 != col2.",
+      solution: `import pandas as pd\nimport numpy as np\n\ndef correlation_report(df):\n    corr = df.select_dtypes(include='number').corr()\n    pairs = []\n    cols = corr.columns\n    for i in range(len(cols)):\n        for j in range(i+1, len(cols)):\n            pairs.append((cols[i], cols[j], corr.iloc[i, j]))\n    pairs.sort(key=lambda x: abs(x[2]), reverse=True)\n    return pairs[:3]`,
+      difficulty: 4
+    }
+  },
+  {
+    day: 26, title: "Data Cleaning Pipeline",
+    content: `Data cleaning is where data scientists spend most of their time (some say up to 80%). A good cleaning pipeline follows a consistent sequence of steps.\n\n**Step 1: Load and inspect**\n\n\`\`\`python\ndf = pd.read_csv("raw_data.csv")\nprint(df.shape)          # how big?\nprint(df.head())          # what does it look like?\nprint(df.info())          # types and missing values\nprint(df.describe())      # numeric summaries\n\`\`\`\n\n**Step 2: Fix column names** — make them consistent and code-friendly:\n\n\`\`\`python\n# "Product Name" → "product_name"\ndf.columns = df.columns.str.lower().str.replace(" ", "_")\n\`\`\`\n\n**Step 3: Fix data types** — columns often load as the wrong type:\n\n\`\`\`python\n# Dates stored as strings\ndf["date"] = pd.to_datetime(df["date"])\n\n# Numbers stored with symbols\ndf["price"] = df["price"].str.replace("$", "").str.replace(",", "").astype(float)\n\n# Categories for efficiency\ndf["status"] = df["status"].astype("category")\n\`\`\`\n\n**Step 4: Handle missing values** (using Day 20 techniques):\n\n\`\`\`python\ndf["age"].fillna(df["age"].median(), inplace=True)\ndf.dropna(subset=["id"], inplace=True)  # critical fields\n\`\`\`\n\n**Step 5: Remove duplicates:**\n\n\`\`\`python\nprint(f"Duplicates: {df.duplicated().sum()}")\ndf = df.drop_duplicates()\n\n# Sometimes only check certain columns\ndf = df.drop_duplicates(subset=["email", "date"])\n\`\`\`\n\n**Step 6: Fix inconsistent values:**\n\n\`\`\`python\n# "NYC", "nyc", "New York City" → all the same\ndf["city"] = df["city"].str.lower().str.strip()\n\n# Map variations to standard values\ndf["city"] = df["city"].replace({\n    "nyc": "new york",\n    "ny": "new york",\n    "la": "los angeles"\n})\n\`\`\`\n\n**Key takeaway:** Follow a consistent pipeline: inspect → fix names → fix types → handle missing → remove duplicates → standardize values. Document each step so others can follow your logic.`,
+    cards: [
+      { q: "How do you convert a column of dollar strings like '$5.99' to floats?", a: 'df["price"].str.replace("$","").astype(float)' },
+      { q: "How do you remove duplicate rows?", a: "df.drop_duplicates()" }
+    ],
+    exercise: {
+      prompt: "Write a full pipeline function clean_sales_data(df) for a messy sales DataFrame with columns: ['Product Name', 'Sale Date', 'Price ($)', 'Quantity', 'Customer Email']. Clean column names to snake_case, parse dates, strip '$' and convert price to float, drop duplicates, fill missing quantities with 1, add 'revenue' column, extract email domain into new column. Return cleaned df.",
+      hint: "df.columns = df.columns.str.lower().str.replace(' ', '_'). pd.to_datetime. str.replace('$',''). str.split('@').str[1].",
+      solution: `import pandas as pd\n\ndef clean_sales_data(df):\n    df = df.copy()\n    df.columns = df.columns.str.lower().str.replace(' ', '_').str.replace('($)', '', regex=False)\n    df['sale_date'] = pd.to_datetime(df['sale_date'])\n    df['price_'] = df['price_'].astype(str).str.replace('$', '', regex=False).astype(float)\n    df = df.rename(columns={'price_': 'price'})\n    df = df.drop_duplicates()\n    df['quantity'] = df['quantity'].fillna(1)\n    df['revenue'] = df['price'] * df['quantity']\n    df['email_domain'] = df['customer_email'].str.split('@').str[1]\n    return df`,
+      difficulty: 5
+    }
+  },
+  {
+    day: 27, title: "Pivot Tables & Crosstabs",
+    content: `Pivot tables let you summarize data from multiple angles at once — the same feature that makes Excel pivot tables so popular, but in code.\n\n**pd.pivot_table()** — summarize values grouped by rows AND columns:\n\n\`\`\`python\n# Average salary by department AND gender\npd.pivot_table(\n    df,\n    values="salary",       # what to aggregate\n    index="department",    # row groups\n    columns="gender",      # column groups\n    aggfunc="mean"         # how to aggregate\n)\n\`\`\`\n\nThis creates a table where rows are departments, columns are genders, and values are average salaries. Much easier to read than raw groupby output!\n\n**pd.crosstab()** — count how often combinations occur:\n\n\`\`\`python\npd.crosstab(df["department"], df["level"])\n# Shows: how many Junior, Mid, Senior in each department\n\npd.crosstab(df["department"], df["level"], normalize="index")\n# Same but as percentages per department\n\`\`\`\n\n**Wide vs Long format** — a crucial concept:\n\nWide format: one column per measurement (like a spreadsheet)\n| name  | Q1  | Q2  | Q3  |\n| Alice | 100 | 120 | 110 |\n\nLong format: one row per measurement (what most tools want)\n| name  | quarter | sales |\n| Alice | Q1      | 100   |\n| Alice | Q2      | 120   |\n\n**pd.melt()** — convert wide to long (unpivot):\n\n\`\`\`python\nlong_df = pd.melt(\n    df,\n    id_vars=["name"],           # columns to keep as-is\n    value_vars=["Q1","Q2","Q3"], # columns to unpivot\n    var_name="quarter",          # name for the new category column\n    value_name="sales"           # name for the new value column\n)\n\`\`\`\n\n**pivot_table()** converts long back to wide. So pivot and melt are opposites!\n\n**Key takeaway:** Pivot tables summarize across two dimensions. Melt converts wide to long format. Most data science tools (plotting, modeling) prefer long format.`,
+    cards: [
+      { q: "What does pd.melt() do?", a: "Converts wide-format data to long-format (unpivots columns into rows)" },
+      { q: "How do you create a Pandas pivot table?", a: 'pd.pivot_table(df, values="col", index="row_group", aggfunc="mean")' }
+    ],
+    exercise: {
+      prompt: "Given a DataFrame of quarterly sales with columns ['salesperson', 'region', 'Q1', 'Q2', 'Q3', 'Q4'], write a function quarterly_analysis(df) that: (1) melts into long format with 'quarter' and 'sales' columns, (2) creates a pivot table of mean sales by region (rows) x quarter (cols), (3) adds a 'total' column to the pivot, (4) returns both the long df and the pivot table as a tuple.",
+      hint: "pd.melt(df, id_vars=['salesperson','region'], var_name='quarter', value_name='sales'). pd.pivot_table on the melted df.",
+      solution: `import pandas as pd\n\ndef quarterly_analysis(df):\n    long_df = pd.melt(df, id_vars=['salesperson', 'region'],\n        value_vars=['Q1', 'Q2', 'Q3', 'Q4'],\n        var_name='quarter', value_name='sales')\n    pivot = pd.pivot_table(long_df, values='sales',\n        index='region', columns='quarter', aggfunc='mean')\n    pivot['total'] = pivot.sum(axis=1)\n    return long_df, pivot`,
+      difficulty: 4
+    }
+  },
+  {
+    day: 28, title: "Time Series Basics",
+    content: `Time series data — measurements taken over time — is everywhere: stock prices, daily temperatures, website traffic, sensor readings. Pandas has excellent built-in support for it.\n\n**Setting up a time series** — make the date column your index:\n\n\`\`\`python\ndf = pd.read_csv("data.csv", parse_dates=["date"])\ndf = df.set_index("date").sort_index()\n\n# Now you can select by date ranges!\ndf["2024"]                  # all of 2024\ndf["2024-06"]               # just June 2024\ndf["2024-01":"2024-06"]     # Jan through Jun\n\`\`\`\n\n**Resampling** — aggregate data to a different frequency. Think of it as groupby for time:\n\n\`\`\`python\n# Daily data → monthly averages\ndf.resample("M").mean()\n\n# Daily data → weekly totals\ndf.resample("W").sum()\n\n# Hourly data → daily max\ndf.resample("D").max()\n\`\`\`\n\nCommon frequencies: "D" (day), "W" (week), "M" (month), "Q" (quarter), "Y" (year), "H" (hour).\n\n**Rolling windows** — calculate a statistic over a sliding window. This smooths out noise and reveals trends:\n\n\`\`\`python\n# 7-day moving average\ndf["ma_7"] = df["price"].rolling(7).mean()\n\n# 30-day moving average (smoother)\ndf["ma_30"] = df["price"].rolling(30).mean()\n\n# Rolling standard deviation (measures volatility)\ndf["volatility"] = df["price"].rolling(7).std()\n\`\`\`\n\nThe rolling(7).mean() says: "for each day, average the last 7 days." The first 6 values will be NaN because there aren't enough previous days yet.\n\n**Shifting** — compare to previous time periods:\n\n\`\`\`python\n# Previous day's value\ndf["yesterday"] = df["price"].shift(1)\n\n# Daily change\ndf["daily_change"] = df["price"] - df["price"].shift(1)\n\n# Percentage change\ndf["pct_change"] = df["price"].pct_change()\n\`\`\`\n\n**Key takeaway:** Set dates as your index. Use resample() to change frequency (daily→monthly). Use rolling() to smooth data and spot trends. Use shift() to compare with previous periods.`,
+    cards: [
+      { q: "How do you compute a 7-day moving average?", a: 'df["col"].rolling(7).mean()' },
+      { q: "What does df.resample('M').mean() do?", a: "Groups data by month and calculates the mean for each month" }
+    ],
+    exercise: {
+      prompt: "Write a function analyze_timeseries(df, date_col, value_col) that: (1) sets date as index, (2) computes 7-day and 30-day rolling averages, (3) resamples to monthly aggregates (mean, min, max), (4) finds the month with highest average value, (5) returns a dict with keys: 'daily', 'monthly', 'best_month'.",
+      hint: "df.set_index(date_col). rolling(7).mean(). resample('M').agg(['mean','min','max']). idxmax() for best month.",
+      solution: `import pandas as pd\n\ndef analyze_timeseries(df, date_col, value_col):\n    df = df.copy()\n    df[date_col] = pd.to_datetime(df[date_col])\n    df = df.set_index(date_col).sort_index()\n    df['ma_7'] = df[value_col].rolling(7).mean()\n    df['ma_30'] = df[value_col].rolling(30).mean()\n    monthly = df[value_col].resample('M').agg(['mean', 'min', 'max'])\n    best_month = monthly['mean'].idxmax().strftime('%Y-%m')\n    return {'daily': df, 'monthly': monthly, 'best_month': best_month}`,
+      difficulty: 5
+    }
+  },
+  {
+    day: 29, title: "Intro to Scikit-Learn",
+    content: `Scikit-learn is Python's standard machine learning library. It provides a consistent, simple API for building models. Every model follows the same 3-step workflow.\n\n**Step 1: Prepare your data** — split into features (X) and target (y), then into training and test sets:\n\n\`\`\`python\nfrom sklearn.model_selection import train_test_split\n\n# X = features (what you use to predict)\n# y = target (what you're trying to predict)\nX = df[["square_feet", "bedrooms", "age"]]\ny = df["price"]\n\n# 80% for training, 20% for testing\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42\n)\n\`\`\`\n\nWhy split? You train on one portion and test on another to see how well the model handles NEW data it hasn't seen before. random_state=42 makes the split reproducible.\n\n**Step 2: Train the model** — create it and call .fit():\n\n\`\`\`python\nfrom sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\n# The model has now learned patterns from the training data\n\`\`\`\n\n**Step 3: Predict and evaluate:**\n\n\`\`\`python\nfrom sklearn.metrics import mean_squared_error, r2_score\n\npredictions = model.predict(X_test)\n\n# Mean Squared Error — lower is better\nmse = mean_squared_error(y_test, predictions)\n\n# R-squared — 1.0 is perfect, 0 means no better than guessing the mean\nr2 = r2_score(y_test, predictions)\nprint(f"MSE: {mse:.2f}, R2: {r2:.2f}")\n\`\`\`\n\n**The beautiful consistency** — EVERY scikit-learn model uses the same API:\n\n\`\`\`python\n# Swap in any model — same code!\nfrom sklearn.tree import DecisionTreeRegressor\nfrom sklearn.ensemble import RandomForestRegressor\n\nmodel = DecisionTreeRegressor()    # or RandomForestRegressor()\nmodel.fit(X_train, y_train)        # same\npreds = model.predict(X_test)      # same\n\`\`\`\n\nThis means once you learn the pattern, you can try dozens of different algorithms with just one line changed.\n\n**Key takeaway:** The scikit-learn workflow is always: split → fit → predict → evaluate. Every model uses the same .fit() and .predict() API, making it easy to experiment.`,
+    cards: [
+      { q: "What are the 3 steps of the scikit-learn workflow?", a: "Split data -> Train model (.fit) -> Predict & evaluate (.predict)" },
+      { q: "What does train_test_split do?", a: "Splits data into training and testing sets (default 75/25 or you specify test_size)" }
+    ],
+    exercise: {
+      prompt: "Write a function compare_models(X, y) that: (1) splits data 80/20, (2) trains both LinearRegression and DecisionTreeRegressor, (3) evaluates both with MSE and R2 score on the test set, (4) returns a dict: {'linear': {'mse': x, 'r2': x}, 'tree': {'mse': x, 'r2': x}, 'winner': 'linear' or 'tree'} based on higher R2.",
+      hint: "from sklearn.tree import DecisionTreeRegressor. from sklearn.metrics import r2_score.",
+      solution: `from sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.tree import DecisionTreeRegressor\nfrom sklearn.metrics import mean_squared_error, r2_score\n\ndef compare_models(X, y):\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    lr = LinearRegression().fit(X_train, y_train)\n    dt = DecisionTreeRegressor(random_state=42).fit(X_train, y_train)\n    lr_pred = lr.predict(X_test)\n    dt_pred = dt.predict(X_test)\n    results = {\n        'linear': {'mse': mean_squared_error(y_test, lr_pred), 'r2': r2_score(y_test, lr_pred)},\n        'tree': {'mse': mean_squared_error(y_test, dt_pred), 'r2': r2_score(y_test, dt_pred)}\n    }\n    results['winner'] = 'linear' if results['linear']['r2'] >= results['tree']['r2'] else 'tree'\n    return results`,
+      difficulty: 5
+    }
+  },
+  {
+    day: 30, title: "What's Next & Resources",
+    content: `Congratulations — you've completed 30 days of Python for Data Science! You now have a solid foundation in Python, NumPy, Pandas, Matplotlib, Seaborn, and scikit-learn. Let's map out where to go from here.\n\n**Your skills now cover:**\n• Python fundamentals (variables, functions, comprehensions, error handling)\n• NumPy for fast numerical computing\n• Pandas for data loading, cleaning, transformation, and analysis\n• Matplotlib and Seaborn for visualization\n• Scikit-learn for machine learning basics\n\n**Next steps to deepen your skills:**\n\n**1. Build an end-to-end project.** This is the single best way to solidify everything. Pick a dataset that interests you and go through the full pipeline: load data, clean it, explore with visualizations, ask questions, build a simple model. Kaggle (kaggle.com) has thousands of free datasets.\n\n**2. Learn Jupyter Notebooks.** Install Jupyter and work in notebooks — they let you mix code, output, and explanations in one document. Most data scientists work in notebooks daily.\n\n**3. Go deeper on specific topics:**\n• More scikit-learn — classification, clustering, cross-validation, feature engineering\n• statsmodels — statistical testing, regression diagnostics, ARIMA for time series\n• Plotly — interactive visualizations that users can hover over and zoom\n• SQL + SQLAlchemy — query databases directly from Python\n• Web scraping with requests + BeautifulSoup\n\n**4. Recommended book:** "Python for Data Analysis" by Wes McKinney (the creator of Pandas). It goes deep on everything you've learned here.\n\n**5. Practice platforms:** Kaggle competitions, LeetCode (for Python skills), DataCamp, and HackerRank.\n\n**You have the foundation. Now build things!** The best learning happens when you apply these skills to problems you actually care about.`,
+    cards: [
+      { q: "What's a good first project to solidify data science skills?", a: "An end-to-end project: scrape/load data -> clean -> analyze -> visualize -> model" },
+      { q: "Name 3 Python libraries for data science beyond NumPy/Pandas/Matplotlib.", a: "scikit-learn, seaborn, plotly (or: statsmodels, sqlalchemy, jupyter)" }
+    ],
+    exercise: {
+      prompt: "Final challenge! Write a function full_pipeline(csv_text) that takes a CSV string of sales data (columns: date, product, region, quantity, unit_price). It should: (1) parse into a DataFrame, (2) add a revenue column, (3) find top 3 products by total revenue, (4) compute monthly revenue trend, (5) return a dict with 'summary_df' (product x region pivot of total revenue), 'top_products' (list of names), 'monthly_trend' (Series of monthly totals), 'grand_total' (float).",
+      hint: "Use pd.read_csv(StringIO(csv_text)). Combine groupby, pivot_table, resample, and all prior skills.",
+      solution: `import pandas as pd\nfrom io import StringIO\n\ndef full_pipeline(csv_text):\n    df = pd.read_csv(StringIO(csv_text))\n    df['date'] = pd.to_datetime(df['date'])\n    df['revenue'] = df['quantity'] * df['unit_price']\n    product_rev = df.groupby('product')['revenue'].sum().sort_values(ascending=False)\n    top_products = product_rev.head(3).index.tolist()\n    monthly = df.set_index('date').resample('M')['revenue'].sum()\n    summary = pd.pivot_table(df, values='revenue', index='product', columns='region', aggfunc='sum', fill_value=0)\n    return {\n        'summary_df': summary,\n        'top_products': top_products,\n        'monthly_trend': monthly,\n        'grand_total': df['revenue'].sum()\n    }`,
+      difficulty: 5
+    }
+  }
+];
+// ═══════════════════════════════════════════════════════════════
+// RENDERING HELPERS
+// ═══════════════════════════════════════════════════════════════
+function renderContent(text) {
+  const parts = text.split(/(```python[\s\S]*?```)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("```python")) {
+      const code = part.replace(/```python\n?/, "").replace(/\n?```/, "");
+      return (
+        <pre key={i} style={{
+          background: "#1a1a2e", color: "#e0e0ff", padding: "16px", borderRadius: "10px",
+          fontSize: "13px", lineHeight: "1.6", overflowX: "auto", margin: "14px 0",
+          fontFamily: "'Source Code Pro', 'Fira Code', monospace", border: "1px solid rgba(255,255,255,0.06)"
+        }}><code>{code}</code></pre>
+      );
+    }
+    return part.split("\n").map((line, j) => {
+      if (line.startsWith("**") && line.endsWith("**"))
+        return <p key={`${i}-${j}`} style={{ fontWeight: 700, margin: "10px 0 4px", color: "#f0e6d3" }}>{line.replace(/\*\*/g, "")}</p>;
+      if (line.startsWith("• "))
+        return <p key={`${i}-${j}`} style={{ margin: "3px 0", paddingLeft: "16px", color: "#c8bfb4" }}>-> {line.slice(2)}</p>;
+      if (line.trim() === "") return <br key={`${i}-${j}`} />;
+      return <p key={`${i}-${j}`} style={{ margin: "4px 0", lineHeight: 1.7, color: "#c8bfb4" }}>{line}</p>;
+    });
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FLASHCARD COMPONENT
+// ═══════════════════════════════════════════════════════════════
+function Flashcard({ card, index, flipped, onFlip, onMark, status }) {
+  return (
+    <div onClick={onFlip} style={{ perspective: "800px", cursor: "pointer", marginBottom: "16px" }}>
+      <div style={{
+        position: "relative", width: "100%", minHeight: "130px",
+        transition: "transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)",
+        transformStyle: "preserve-3d", transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
+      }}>
+        <div style={{
+          position: "absolute", width: "100%", minHeight: "130px", backfaceVisibility: "hidden",
+          background: status === "got" ? "linear-gradient(135deg, #2a3a2a, #1e2e1e)" :
+                      status === "review" ? "linear-gradient(135deg, #3a2a1a, #2e1e0e)" :
+                      "linear-gradient(135deg, #2a2438, #1e1a2e)",
+          borderRadius: "14px", padding: "20px 24px", display: "flex", flexDirection: "column", justifyContent: "center",
+          border: status === "got" ? "1px solid rgba(100,200,100,0.2)" :
+                 status === "review" ? "1px solid rgba(200,150,100,0.2)" : "1px solid rgba(160,140,200,0.15)",
+          boxSizing: "border-box",
+        }}>
+          <div style={{ fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", color: "#8a7fa0", marginBottom: "10px" }}>Card {index + 1} -- tap to flip</div>
+          <div style={{ fontSize: "15px", color: "#e8e0f0", lineHeight: 1.6 }}>{card.q}</div>
+        </div>
+        <div style={{
+          position: "absolute", width: "100%", minHeight: "130px", backfaceVisibility: "hidden",
+          transform: "rotateY(180deg)", background: "linear-gradient(135deg, #1e2a38, #162030)",
+          borderRadius: "14px", padding: "20px 24px", display: "flex", flexDirection: "column", justifyContent: "center",
+          border: "1px solid rgba(100,180,255,0.15)", boxSizing: "border-box",
+        }}>
+          <div style={{ fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", color: "#6a9fc0", marginBottom: "10px" }}>Answer</div>
+          <div style={{ fontSize: "15px", color: "#d0e8ff", lineHeight: 1.6 }}>{card.a}</div>
+          <div style={{ display: "flex", gap: "10px", marginTop: "14px" }} onClick={e => e.stopPropagation()}>
+            <button onClick={() => onMark("got")} style={{
+              flex: 1, padding: "8px", border: "1px solid rgba(100,200,100,0.3)", background: status === "got" ? "rgba(100,200,100,0.2)" : "transparent",
+              borderRadius: "8px", color: "#90d090", cursor: "pointer", fontSize: "12px", fontWeight: 600
+            }}>Got it</button>
+            <button onClick={() => onMark("review")} style={{
+              flex: 1, padding: "8px", border: "1px solid rgba(200,150,100,0.3)", background: status === "review" ? "rgba(200,150,100,0.2)" : "transparent",
+              borderRadius: "8px", color: "#d0a878", cursor: "pointer", fontSize: "12px", fontWeight: 600
+            }}>Review</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CODE EXERCISE COMPONENT
+// ═══════════════════════════════════════════════════════════════
+function CodeExercise({ exercise, dayIndex, userCode, onCodeChange, feedback, onCheckCode, onClearFeedback, checking }) {
+  const [showHint, setShowHint] = useState(false);
+  const [showSolution, setShowSolution] = useState(false);
+  const textareaRef = useRef(null);
+
+  const diffStars = Array.from({length: 5}, (_, i) => i < exercise.difficulty ? "\u2605" : "\u2606").join("");
+  const diffColor = exercise.difficulty <= 2 ? "#70c070" : exercise.difficulty <= 3 ? "#c0b050" : exercise.difficulty <= 4 ? "#d09040" : "#d06060";
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const ta = textareaRef.current;
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      const newVal = userCode.substring(0, start) + "    " + userCode.substring(end);
+      onCodeChange(newVal);
+      setTimeout(() => { ta.selectionStart = ta.selectionEnd = start + 4; }, 0);
+    }
+  };
+
+  return (
+    <div style={{ background: "#16131f", borderRadius: "16px", border: "1px solid rgba(255,255,255,0.05)", padding: "24px", marginBottom: "24px" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
+        <h3 style={{ fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase", color: "#8a8098", fontWeight: 600, margin: 0 }}>Coding Exercise</h3>
+        <div style={{ fontSize: "12px", color: diffColor, letterSpacing: "1px" }} title={`Difficulty: ${exercise.difficulty}/5`}>{diffStars}</div>
+      </div>
+
+      <div style={{
+        background: "rgba(201,162,39,0.06)", border: "1px solid rgba(201,162,39,0.12)", borderRadius: "10px",
+        padding: "16px", marginBottom: "16px", fontSize: "14px", lineHeight: 1.7, color: "#e0d8c8"
+      }}>{exercise.prompt}</div>
+
+      <button onClick={() => setShowHint(!showHint)} style={{
+        background: "transparent", border: "none", color: "#8a8098", cursor: "pointer",
+        fontSize: "12px", padding: "4px 0", marginBottom: "8px", fontFamily: "inherit"
+      }}>{showHint ? "\u25be Hide hint" : "\u25b8 Show hint"}</button>
+
+      {showHint && (
+        <div style={{
+          background: "rgba(100,140,200,0.08)", borderRadius: "8px", padding: "12px 14px",
+          fontSize: "13px", color: "#a0b8d0", marginBottom: "12px", lineHeight: 1.6,
+          borderLeft: "3px solid rgba(100,140,200,0.3)"
+        }}>{exercise.hint}</div>
+      )}
+
+      <textarea ref={textareaRef} value={userCode} onChange={(e) => { onCodeChange(e.target.value); if (feedback) onClearFeedback(); }}
+        onKeyDown={handleKeyDown} placeholder="# Write your Python code here..." spellCheck={false}
+        style={{
+          width: "100%", minHeight: "180px", background: "#1a1a2e", color: "#e0e0ff",
+          border: "1px solid rgba(255,255,255,0.08)", borderRadius: "10px", padding: "16px",
+          fontFamily: "'Source Code Pro', 'Fira Code', monospace", fontSize: "13px", lineHeight: "1.6",
+          resize: "vertical", outline: "none", boxSizing: "border-box",
+        }}
+        onFocus={(e) => e.target.style.borderColor = "rgba(201,162,39,0.4)"}
+        onBlur={(e) => e.target.style.borderColor = "rgba(255,255,255,0.08)"}
+      />
+
+      <div style={{ display: "flex", gap: "10px", marginTop: "12px" }}>
+        <button onClick={onCheckCode} disabled={checking || !userCode.trim()} style={{
+          flex: 2, padding: "12px", borderRadius: "10px", border: "none",
+          background: checking ? "rgba(201,162,39,0.15)" : !userCode.trim() ? "rgba(255,255,255,0.05)" : "linear-gradient(135deg, #c9a227, #b8911f)",
+          color: checking ? "#c9a227" : !userCode.trim() ? "#555" : "#0e0c15",
+          fontSize: "13px", fontWeight: 700, cursor: checking || !userCode.trim() ? "default" : "pointer",
+          fontFamily: "inherit", opacity: !userCode.trim() ? 0.5 : 1,
+        }}>{checking ? "Reviewing..." : "Check My Code"}</button>
+        <button onClick={() => setShowSolution(!showSolution)} style={{
+          flex: 1, padding: "12px", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.1)",
+          background: "transparent", color: "#8a8098", fontSize: "13px", fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
+        }}>{showSolution ? "Hide Solution" : "Show Solution"}</button>
+      </div>
+
+      {feedback && (
+        <div style={{
+          marginTop: "16px", borderRadius: "12px", padding: "18px",
+          background: feedback.type === "success" ? "rgba(80,180,100,0.08)" : feedback.type === "error" ? "rgba(200,80,80,0.08)" : "rgba(100,140,200,0.08)",
+          border: `1px solid ${feedback.type === "success" ? "rgba(80,180,100,0.2)" : feedback.type === "error" ? "rgba(200,80,80,0.2)" : "rgba(100,140,200,0.2)"}`,
+        }}>
+          <div style={{
+            fontSize: "11px", textTransform: "uppercase", letterSpacing: "1.5px", marginBottom: "8px", fontWeight: 600,
+            color: feedback.type === "success" ? "#70c070" : feedback.type === "error" ? "#d07070" : "#7090c0"
+          }}>{feedback.type === "success" ? "Great work!" : feedback.type === "error" ? "Needs work" : "AI Review"}</div>
+          <div style={{
+            fontSize: "14px", lineHeight: 1.7, whiteSpace: "pre-wrap",
+            color: feedback.type === "success" ? "#a0d0a0" : feedback.type === "error" ? "#d0a0a0" : "#a0b8d0"
+          }}>{feedback.text}</div>
+        </div>
+      )}
+
+      {showSolution && (
+        <div style={{ marginTop: "16px" }}>
+          <div style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "1.5px", color: "#8a8098", marginBottom: "8px", fontWeight: 600 }}>Model Solution</div>
+          <pre style={{
+            background: "#1a1a2e", color: "#b0e0b0", padding: "16px", borderRadius: "10px",
+            fontSize: "13px", lineHeight: "1.6", overflowX: "auto",
+            fontFamily: "'Source Code Pro', 'Fira Code', monospace", border: "1px solid rgba(100,200,100,0.1)"
+          }}><code>{exercise.solution.replace(/\\n/g, "\n")}</code></pre>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RESET BUTTON
+// ═══════════════════════════════════════════════════════════════
+function ResetButton({ onReset, textSecondary, surface }) {
+  const [confirming, setConfirming] = useState(false);
+  return (
+    <div style={{ marginTop: "32px", padding: "20px", background: surface, borderRadius: "14px", border: "1px solid rgba(255,255,255,0.05)" }}>
+      {!confirming ? (
+        <button onClick={() => setConfirming(true)} style={{
+          width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid rgba(200,80,80,0.2)",
+          background: "transparent", color: "#c07070", fontSize: "13px", fontWeight: 600, cursor: "pointer", fontFamily: "inherit"
+        }}>Reset All Progress</button>
+      ) : (
+        <div style={{ textAlign: "center" }}>
+          <p style={{ color: "#e07070", fontSize: "14px", fontWeight: 600, marginBottom: "8px" }}>Are you sure?</p>
+          <p style={{ color: textSecondary, fontSize: "12px", marginBottom: "16px" }}>This will erase all progress, code, flashcards, and your streak.</p>
+          <div style={{ display: "flex", gap: "10px" }}>
+            <button onClick={() => setConfirming(false)} style={{
+              flex: 1, padding: "10px", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.1)",
+              background: "transparent", color: textSecondary, fontSize: "13px", fontWeight: 600, cursor: "pointer", fontFamily: "inherit"
+            }}>Cancel</button>
+            <button onClick={() => { onReset(); setConfirming(false); }} style={{
+              flex: 1, padding: "10px", borderRadius: "10px", border: "none",
+              background: "rgba(200,60,60,0.25)", color: "#f08080", fontSize: "13px", fontWeight: 600, cursor: "pointer", fontFamily: "inherit"
+            }}>Yes, Reset</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STORAGE
+const STORAGE_KEY = "pyds-progress-v4";
+function todayStr() { return new Date().toISOString().slice(0, 10); }
+function calcStreak(dates) {
+  if (!dates || dates.length === 0) return 0;
+  const sorted = [...new Set(dates)].sort().reverse();
+  const today = todayStr();
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  if (sorted[0] !== today && sorted[0] !== yesterday) return 0;
+  let s = 1;
+  for (let i = 1; i < sorted.length; i++) {
+    const prev = new Date(sorted[i - 1] + "T00:00:00");
+    const curr = new Date(sorted[i] + "T00:00:00");
+    if ((prev - curr) / 86400000 === 1) s++; else break;
+  }
+  return s;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MAIN APP
+// ═══════════════════════════════════════════════════════════════
+function App() {
+  const [currentDay, setCurrentDay] = useState(0);
+  const [completed, setCompleted] = useState({});
+  const [cardStatus, setCardStatus] = useState({});
+  const [flipped, setFlipped] = useState({});
+  const [view, setView] = useState("lesson");
+  const [reminderTime, setReminderTime] = useState("09:00");
+  const [reminderSet, setReminderSet] = useState(false);
+  const [notifPermission, setNotifPermission] = useState("default");
+  const [streak, setStreak] = useState(0);
+  const [completionDates, setCompletionDates] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [saveStatus, setSaveStatus] = useState("");
+  const [userCodes, setUserCodes] = useState({});
+  const [exerciseFeedback, setExerciseFeedback] = useState({});
+  const [checking, setChecking] = useState(false);
+  const intervalRef = useRef(null);
+  const initDone = useRef(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const d = JSON.parse(saved);
+        setCurrentDay(d.currentDay ?? 0); setCompleted(d.completed ?? {});
+        setCardStatus(d.cardStatus ?? {}); setReminderTime(d.reminderTime ?? "09:00");
+        setCompletionDates(d.completionDates ?? []); setUserCodes(d.userCodes ?? {});
+      }
+    } catch (e) {}
+    setLoading(false);
+    setTimeout(() => { initDone.current = true; }, 300);
+  }, []);
+
+  useEffect(() => {
+    if (!initDone.current) return;
+    setSaveStatus("saving");
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ currentDay, completed, cardStatus, reminderTime, completionDates, userCodes }));
+      setSaveStatus("saved");
+    } catch { setSaveStatus("error"); }
+    setTimeout(() => setSaveStatus(""), 2000);
+  }, [currentDay, completed, cardStatus, reminderTime, completionDates, userCodes]);
+
+  const resetProgress = () => {
+    setCurrentDay(0); setCompleted({}); setCardStatus({}); setCompletionDates([]);
+    setFlipped({}); setStreak(0); setUserCodes({}); setExerciseFeedback({});
+    try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  };
+
+  const lesson = LESSONS[currentDay];
+  const totalCompleted = Object.keys(completed).length;
+  const totalCards = LESSONS.reduce((s, l) => s + l.cards.length, 0);
+  const gotCards = Object.values(cardStatus).filter(s => s === "got").length;
+  const reviewCards = Object.values(cardStatus).filter(s => s === "review").length;
+  const exercisesDone = Object.keys(userCodes).filter(k => userCodes[k]?.trim()).length;
+
+  useEffect(() => { setStreak(calcStreak(completionDates)); }, [completionDates]);
+
+  const markComplete = () => {
+    const today = todayStr();
+    setCompleted(p => ({ ...p, [currentDay]: true }));
+    setCompletionDates(p => p.includes(today) ? p : [...p, today]);
+    if (currentDay < LESSONS.length - 1) {
+      setCurrentDay(currentDay + 1); setFlipped({}); window.scrollTo(0, 0);
+    }
+  };
+  const markCard = (di, ci, s) => setCardStatus(p => ({ ...p, [`${di}-${ci}`]: s }));
+  const updateCode = (code) => setUserCodes(p => ({ ...p, [currentDay]: code }));
+
+  const checkCode = async () => {
+    const code = userCodes[currentDay] || "";
+    if (!code.trim()) return;
+    setChecking(true);
+    setExerciseFeedback(p => ({ ...p, [currentDay]: null }));
+    try {
+      const ex = lesson.exercise;
+      const topics = LESSONS.slice(0, currentDay + 1).map(l => `Day ${l.day}: ${l.title}`).join(", ");
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-20250514", max_tokens: 1000,
+          system: `You are a Python tutor for a data science course. Topics covered so far: ${topics}. Review the student's code for the exercise. Be encouraging but precise. If correct, confirm clearly and note what's done well. If issues exist, explain what's wrong and nudge toward the fix WITHOUT giving the full answer. Keep to 3-6 sentences. Plain text only, no markdown formatting.`,
+          messages: [{ role: "user", content: `Exercise: ${ex.prompt}\n\nModel solution for reference:\n${ex.solution}\n\nStudent code:\n${code}\n\nReview:` }]
+        })
+      });
+      const data = await res.json();
+      const text = data.content?.map(b => b.text || "").join("\n") || "Unable to get feedback.";
+      const good = /correct|great|well done|good job|looks good|nicely|excellent|perfect|solid/i.test(text);
+      setExerciseFeedback(p => ({ ...p, [currentDay]: { text, type: good ? "success" : "error" } }));
+    } catch {
+      setExerciseFeedback(p => ({ ...p, [currentDay]: { text: "Couldn't reach the AI reviewer. Try again, or use 'Show Solution' to compare.", type: "info" } }));
+    }
+    setChecking(false);
+  };
+
+  const setupReminder = async () => {
+    if ("Notification" in window) {
+      const p = await Notification.requestPermission();
+      setNotifPermission(p);
+      if (p !== "granted") return;
+    } else return;
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    setReminderSet(true);
+    intervalRef.current = setInterval(() => {
+      const now = new Date();
+      const [h, m] = reminderTime.split(":").map(Number);
+      if (now.getHours() === h && now.getMinutes() === m && now.getSeconds() < 30)
+        new Notification("Python Lesson Time!", { body: `Day ${currentDay + 1}: ${LESSONS[Math.min(currentDay, LESSONS.length - 1)].title}` });
+    }, 15000);
+  };
+  useEffect(() => () => { if (intervalRef.current) clearInterval(intervalRef.current); }, []);
+
+  const bg = "#0e0c15", surface = "#16131f", accent = "#c9a227", accentDim = "rgba(201,162,39,0.15)";
+  const textPrimary = "#f0e6d3", textSecondary = "#8a8098";
+  const navBtn = (active) => ({
+    padding: "10px 0", fontSize: "11px", fontWeight: 600, letterSpacing: "1.5px", textTransform: "uppercase",
+    border: "none", background: "transparent", color: active ? accent : textSecondary, cursor: "pointer",
+    borderBottom: active ? `2px solid ${accent}` : "2px solid transparent", fontFamily: "inherit"
+  });
+
+  if (loading) return (
+    <div style={{ minHeight: "100vh", background: bg, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: "'DM Sans', system-ui" }}>
+      <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "32px", fontWeight: 800, background: `linear-gradient(135deg, ${accent}, #e8d48b)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", marginBottom: "16px" }}>PyDS</div>
+      <div style={{ color: textSecondary, fontSize: "14px" }}>Loading your progress...</div>
+      <div style={{ width: "40px", height: "40px", border: "3px solid rgba(255,255,255,0.08)", borderTopColor: accent, borderRadius: "50%", marginTop: "20px", animation: "spin 0.8s linear infinite" }} />
+      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+    </div>
+  );
+
+  return (
+    <div style={{ minHeight: "100vh", background: bg, color: textPrimary, fontFamily: "'DM Sans', system-ui, sans-serif" }}>
+
+      {saveStatus && (
+        <div style={{
+          position: "fixed", top: "12px", right: "12px", zIndex: 100, padding: "8px 14px", borderRadius: "8px",
+          fontSize: "11px", fontWeight: 600, letterSpacing: "1px",
+          background: saveStatus === "saved" ? "rgba(100,200,100,0.15)" : saveStatus === "error" ? "rgba(200,80,80,0.15)" : "rgba(200,170,50,0.15)",
+          color: saveStatus === "saved" ? "#90d090" : saveStatus === "error" ? "#e07070" : "#d0b060",
+        }}>{saveStatus === "saving" ? "Saving..." : saveStatus === "saved" ? "Saved" : "Save failed"}</div>
+      )}
+
+      <div style={{ background: surface, borderBottom: "1px solid rgba(255,255,255,0.05)", padding: "20px 24px 0" }}>
+        <div style={{ maxWidth: "640px", margin: "0 auto" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "18px" }}>
+            <div>
+              <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 800, margin: 0, background: `linear-gradient(135deg, ${accent}, #e8d48b)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>PyDS</h1>
+              <p style={{ margin: "2px 0 0", fontSize: "11px", color: textSecondary, letterSpacing: "1px" }}>PYTHON FOR DATA SCIENCE</p>
+            </div>
+            <div style={{ textAlign: "right" }}>
+              <div style={{ fontSize: "24px", fontWeight: 700, color: accent }}>{totalCompleted}<span style={{ fontSize: "14px", color: textSecondary }}>/{LESSONS.length}</span></div>
+              <div style={{ fontSize: "10px", color: textSecondary, letterSpacing: "1px" }}>LESSONS DONE</div>
+            </div>
+          </div>
+          <div style={{ height: "3px", background: "rgba(255,255,255,0.05)", borderRadius: "2px", marginBottom: "16px" }}>
+            <div style={{ height: "100%", width: `${(totalCompleted / LESSONS.length) * 100}%`, background: `linear-gradient(90deg, ${accent}, #e8d48b)`, borderRadius: "2px", transition: "width 0.5s ease" }} />
+          </div>
+          <div style={{ display: "flex", gap: "24px" }}>
+            {["lesson", "progress", "review", "reminders"].map(v => (
+              <button key={v} style={navBtn(view === v)} onClick={() => setView(v)}>{v}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div style={{ maxWidth: "640px", margin: "0 auto", padding: "24px 24px 100px" }}>
+
+        {view === "lesson" && (
+          <div>
+            <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginBottom: "24px" }}>
+              {LESSONS.map((l, i) => (
+                <button key={i} onClick={() => { setCurrentDay(i); setFlipped({}); }} style={{
+                  width: "32px", height: "32px", borderRadius: "8px",
+                  border: i === currentDay ? `2px solid ${accent}` : "1px solid rgba(255,255,255,0.08)",
+                  background: completed[i] ? accentDim : "transparent",
+                  color: i === currentDay ? accent : completed[i] ? "#c9a227aa" : textSecondary,
+                  fontSize: "12px", fontWeight: i === currentDay ? 700 : 500,
+                  cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center"
+                }}>{i + 1}</button>
+              ))}
+            </div>
+
+            <div style={{ background: surface, borderRadius: "16px", padding: "28px 24px", border: "1px solid rgba(255,255,255,0.05)", marginBottom: "24px" }}>
+              <div style={{ fontSize: "10px", color: accent, letterSpacing: "2px", textTransform: "uppercase", marginBottom: "6px", fontWeight: 600 }}>Day {lesson.day} of 30</div>
+              <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "24px", fontWeight: 700, margin: "0 0 20px", color: textPrimary }}>{lesson.title}</h2>
+              <div>{renderContent(lesson.content)}</div>
+            </div>
+
+            <CodeExercise exercise={lesson.exercise} dayIndex={currentDay}
+              userCode={userCodes[currentDay] || ""} onCodeChange={updateCode}
+              feedback={exerciseFeedback[currentDay]} onCheckCode={checkCode}
+              onClearFeedback={() => setExerciseFeedback(p => ({ ...p, [currentDay]: null }))}
+              checking={checking}
+            />
+
+            <div style={{ marginBottom: "24px" }}>
+              <h3 style={{ fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase", color: textSecondary, marginBottom: "14px", fontWeight: 600 }}>Flashcards</h3>
+              <div style={{ minHeight: `${lesson.cards.length * 146}px` }}>
+                {lesson.cards.map((card, ci) => (
+                  <Flashcard key={`${currentDay}-${ci}`} card={card} index={ci}
+                    flipped={!!flipped[`${currentDay}-${ci}`]}
+                    onFlip={() => setFlipped(p => ({ ...p, [`${currentDay}-${ci}`]: !p[`${currentDay}-${ci}`] }))}
+                    onMark={(s) => markCard(currentDay, ci, s)} status={cardStatus[`${currentDay}-${ci}`]}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <button onClick={markComplete} style={{
+              width: "100%", padding: "16px", borderRadius: "12px", border: "none",
+              background: completed[currentDay] ? "rgba(100,200,100,0.15)" : `linear-gradient(135deg, ${accent}, #b8911f)`,
+              color: completed[currentDay] ? "#90d090" : "#0e0c15",
+              fontSize: "14px", fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
+            }}>{completed[currentDay] ? "Completed -- Next Lesson" : "Mark Complete & Continue"}</button>
+          </div>
+        )}
+
+        {view === "progress" && (
+          <div>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "24px", marginBottom: "24px" }}>Your Progress</h2>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "32px" }}>
+              {[
+                { label: "Streak", value: `${streak} day${streak !== 1 ? "s" : ""}`, icon: "\uD83D\uDD25" },
+                { label: "Completed", value: `${totalCompleted}/${LESSONS.length}`, icon: "\uD83D\uDCD6" },
+                { label: "Cards Learned", value: `${gotCards}/${totalCards}`, icon: "\u2713" },
+                { label: "Exercises Done", value: `${exercisesDone}/${LESSONS.length}`, icon: "\uD83D\uDCBB" },
+              ].map((s, i) => (
+                <div key={i} style={{ background: surface, borderRadius: "14px", padding: "20px", border: "1px solid rgba(255,255,255,0.05)", textAlign: "center" }}>
+                  <div style={{ fontSize: "24px", marginBottom: "6px" }}>{s.icon}</div>
+                  <div style={{ fontSize: "22px", fontWeight: 700, color: accent }}>{s.value}</div>
+                  <div style={{ fontSize: "11px", color: textSecondary, letterSpacing: "1px", textTransform: "uppercase", marginTop: "4px" }}>{s.label}</div>
+                </div>
+              ))}
+            </div>
+            <h3 style={{ fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase", color: textSecondary, marginBottom: "14px", fontWeight: 600 }}>All Lessons</h3>
+            {LESSONS.map((l, i) => (
+              <div key={i} onClick={() => { setCurrentDay(i); setView("lesson"); setFlipped({}); }} style={{
+                display: "flex", alignItems: "center", gap: "14px", padding: "14px 16px", background: surface,
+                borderRadius: "12px", marginBottom: "8px", cursor: "pointer", border: "1px solid rgba(255,255,255,0.04)",
+              }}>
+                <div style={{
+                  width: "34px", height: "34px", borderRadius: "10px",
+                  background: completed[i] ? accentDim : "rgba(255,255,255,0.04)",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  fontSize: "13px", fontWeight: 700, color: completed[i] ? accent : textSecondary, flexShrink: 0,
+                }}>{completed[i] ? "\u2713" : i + 1}</div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: "14px", fontWeight: 600, color: completed[i] ? textPrimary : textSecondary }}>{l.title}</div>
+                  <div style={{ fontSize: "11px", color: textSecondary, marginTop: "2px" }}>
+                    Day {l.day} {Array.from({length:5},(_,x)=> x < l.exercise.difficulty ? "\u2605" : "\u2606").join("")}
+                  </div>
+                </div>
+                {userCodes[i]?.trim() && <div style={{ fontSize: "10px", color: "#6a9fc0", fontWeight: 600, background: "rgba(100,150,200,0.1)", padding: "3px 8px", borderRadius: "6px" }}>CODE</div>}
+              </div>
+            ))}
+            <ResetButton onReset={resetProgress} textSecondary={textSecondary} surface={surface} />
+          </div>
+        )}
+
+        {view === "review" && (
+          <div>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "24px", marginBottom: "8px" }}>Flashcard Review</h2>
+            <p style={{ color: textSecondary, marginBottom: "24px", fontSize: "14px" }}>Cards marked for review or not yet seen.</p>
+            {(() => {
+              const list = [];
+              LESSONS.forEach((l, di) => l.cards.forEach((c, ci) => {
+                const k = `${di}-${ci}`;
+                if (cardStatus[k] === "review" || !cardStatus[k]) list.push({ ...c, di, ci, key: k });
+              }));
+              if (!list.length) return (
+                <div style={{ textAlign: "center", padding: "60px 0", color: textSecondary }}>
+                  <div style={{ fontSize: "40px", marginBottom: "16px" }}>All caught up!</div>
+                  <div style={{ fontSize: "13px" }}>No cards left to review.</div>
+                </div>
+              );
+              return <>
+                <div style={{ fontSize: "13px", color: textSecondary, marginBottom: "16px" }}>{list.length} card{list.length !== 1 ? "s" : ""}</div>
+                {list.map(c => (
+                  <div key={c.key} style={{ marginBottom: "4px" }}>
+                    <div style={{ fontSize: "10px", color: textSecondary, marginBottom: "4px", marginLeft: "4px" }}>Day {c.di + 1}: {LESSONS[c.di].title}</div>
+                    <Flashcard card={c} index={c.ci} flipped={!!flipped[c.key]}
+                      onFlip={() => setFlipped(p => ({ ...p, [c.key]: !p[c.key] }))}
+                      onMark={(s) => markCard(c.di, c.ci, s)} status={cardStatus[c.key]} />
+                  </div>
+                ))}
+              </>;
+            })()}
+          </div>
+        )}
+
+        {view === "reminders" && (
+          <div>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "24px", marginBottom: "8px" }}>Daily Reminders</h2>
+            <p style={{ color: textSecondary, marginBottom: "32px", fontSize: "14px" }}>Get a browser notification each day to study.</p>
+            <div style={{ background: surface, borderRadius: "16px", padding: "32px 24px", border: "1px solid rgba(255,255,255,0.05)", textAlign: "center" }}>
+              <div style={{ fontSize: "48px", marginBottom: "20px" }}>&#9200;</div>
+              <label style={{ fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase", color: textSecondary, display: "block", marginBottom: "12px" }}>Reminder Time</label>
+              <input type="time" value={reminderTime} onChange={e => { setReminderTime(e.target.value); setReminderSet(false); }}
+                style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "10px", padding: "14px 20px", color: textPrimary, fontSize: "24px", fontFamily: "'Source Code Pro', monospace", textAlign: "center", outline: "none", width: "180px" }} />
+              <br />
+              <button onClick={setupReminder} style={{
+                marginTop: "20px", padding: "14px 40px", borderRadius: "12px", border: "none",
+                background: reminderSet ? "rgba(100,200,100,0.15)" : `linear-gradient(135deg, ${accent}, #b8911f)`,
+                color: reminderSet ? "#90d090" : "#0e0c15", fontSize: "14px", fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
+              }}>{reminderSet ? "Reminder Active" : "Enable Reminder"}</button>
+              {notifPermission === "denied" && <p style={{ color: "#e07070", marginTop: "16px", fontSize: "13px" }}>Notifications blocked. Enable in browser settings.</p>}
+              <div style={{ marginTop: "28px", padding: "16px", background: "rgba(255,255,255,0.03)", borderRadius: "10px", fontSize: "13px", color: textSecondary, lineHeight: 1.6 }}>
+                <strong style={{ color: textPrimary }}>How it works:</strong><br />Keep this tab open to get a daily notification at your chosen time.
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.render(React.createElement(App), document.getElementById('root'));
+</script>
+</body>
+</html>
